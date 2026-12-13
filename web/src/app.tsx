@@ -108,7 +108,12 @@ export function App() {
         <section id="ask" className="mx-auto w-full max-w-5xl -scroll-mt-10 px-5 pt-20 pb-12">
           <h2 className="text-3xl font-semibold tracking-tight">Try Graise</h2>
           <p className="mt-3 max-w-[60ch] text-xl leading-relaxed text-ink/85">
-            Pick one of eight people and any day. You see the dates and the sentence they come from.
+            Pick one of eight people and any day. You see the dates and the sentence they come from. To check a text of
+            your own,{" "}
+            <a className="underline underline-offset-4" href="https://github.com/JohnboscoE/graise#try-it-on-your-own-text">
+              run Graise yourself
+            </a>
+            .
           </p>
           <form
             className="mt-10"

@@ -140,14 +140,15 @@ class LLM:
     def _reasoning_off(self) -> dict:
         if "openrouter" in str(self.client.base_url):
             return {"reasoning": {"enabled": False}, "usage": {"include": True}}
-        return {"enable_thinking": False}
+        # a setting of Qwen's own endpoints; others may refuse a request that has it
+        return {"enable_thinking": False} if "qwen" in self.model.lower() else {}
 
     def _cost(self, usage) -> float:
         billed = getattr(usage, "cost", None)
         if billed is not None:
             return float(billed)
         if self.prices is None:
-            raise RuntimeError("the endpoint reports no cost: set LLM_PRICES=in,out (USD per million tokens)")
+            raise CannotCall("The endpoint reports no cost. Set LLM_PRICES=in,out in .env (USD per million tokens).")
         return (usage.prompt_tokens * self.prices[0] + usage.completion_tokens * self.prices[1]) / 1e6
 
     async def complete(self, system: str, user: str, schema: dict | None = None, max_tokens: int = 4096):

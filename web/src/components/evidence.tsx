@@ -1,5 +1,5 @@
 import type { Check, Person } from "@/lib/api";
-import { period } from "@/lib/dates";
+import { OPEN, period } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import { STATUS, around, tidy } from "@/lib/words";
 
@@ -27,6 +27,7 @@ export function Evidence({ person, check }: { person: Person; check: Check }) {
       <ul className="mt-8 space-y-8">
         {check.roles.map((role) => {
           const [before, name, after] = around(role);
+          const dated = [role.start, role.end].some((d) => d !== OPEN && role.source.includes(d.slice(0, 4)));
           return (
             <li key={role.id}>
               <p className={cn("font-semibold", STATUS[role.status].text)}>{STATUS[role.status].label}</p>
@@ -46,6 +47,7 @@ export function Evidence({ person, check }: { person: Person; check: Check }) {
                   <a className="whitespace-nowrap underline underline-offset-4" href={person.url}>
                     Wikipedia
                   </a>
+                  {!dated && <span className="mt-1 block text-ink/75">This sentence names the post, not its dates. Check them on the page.</span>}
                 </blockquote>
               ) : (
                 <p className="mt-3 max-w-[68ch] text-ink/85">

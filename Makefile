@@ -23,7 +23,7 @@ VENV := $(GRAISE_HOME)/venv/.installed
 # The last file the download script fetches.
 TIMEQA := data/timeqa/dataset/annotated_test.json
 
-.PHONY: setup data check test embed ingest eval report demo web db-start db-stop db-status
+.PHONY: setup data check test embed ingest eval report demo try web db-start db-stop db-status
 
 setup: $(VENV) db-start check
 
@@ -77,6 +77,11 @@ report: $(VENV) $(TIMEQA)
 # No LLM key needed: the facts are in demo/people.json and HydraDB answers every check.
 demo: $(VENV) db-start
 	$(PY) -m graise.demo
+
+# Graise on your own text: make try TEXT=file.txt PERSON="Full Name" DATE=2015-03-10 (needs a key in .env).
+# Plain `make try` runs an example whose reply is saved, so it needs no key.
+try: $(VENV) db-start
+	$(PY) -m graise.own $(if $(TEXT),--text "$$TEXT") $(if $(PERSON),--person "$$PERSON") $(if $(DATE),--date "$$DATE")
 
 # Rebuild the demo site with the published scores. Needs Node; the built site is committed, so `make demo` does not.
 web:

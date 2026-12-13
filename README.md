@@ -20,6 +20,7 @@ You need Linux or WSL on x86-64, Python 3.11 or newer with `venv`, `make` and `c
 git clone https://github.com/JohnboscoE/graise && cd graise
 make demo      # installs the packages, downloads and starts HydraDB, then serves http://localhost:8000
 make eval      # runs the benchmark again, no model key needed; downloads TimeQA (144 MB) the first time
+make try       # reads a short text and checks a date in it; works on your own text too, see below
 make test
 make db-stop   # stops HydraDB when you are done
 ```
@@ -32,6 +33,20 @@ you already run (0.5.0 or newer), copy `.env.example` to `.env` and fill in both
 The demo covers eight people. Pick one and a date, and it answers yes, no, possibly or nothing on record, with the
 dates and, for nearly every role, the sentence it came from. The [online copy](https://graise.vercel.app) runs the same date check
 on facts saved from HydraDB, because its host cannot keep a HydraDB node running. `make demo` asks HydraDB itself.
+
+### Try it on your own text
+
+`make try` runs the whole path on an invented example: the model's dated facts go into HydraDB, and HydraDB checks the day. The
+example's reply is saved, so it needs no key. For your own text, the model has to read it, so you need a key:
+
+```bash
+cp .env.example .env         # fill in LLM_API_KEY, LLM_BASE_URL and LLM_MODEL (any OpenAI-compatible endpoint)
+make try TEXT=bio.txt PERSON="Full Name" DATE=2015-03-10
+```
+
+`bio.txt` is plain text about one person. You see every post it found, the answer for that day and the sentence behind
+it. A page costs about one cent at $2 and $6 per million tokens in and out, and asking about another day costs nothing. If your endpoint does not report
+costs, set `LLM_PRICES` too. Set `LLM_BUDGET` to cap the spending. We tested with `qwen3.8-max`; another model may find other facts.
 
 ## Engineering
 
