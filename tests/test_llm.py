@@ -4,20 +4,20 @@ from types import SimpleNamespace as NS
 import pytest
 from pydantic import BaseModel
 
-from graise.llm import LLM, BudgetExceeded, Ledger
+from graise.llm import LLM, BudgetExceeded, Ledger, Replies
 
 
 class Out(BaseModel):
     year: int
 
 
-def fake(replies, **kwargs):
-    """An LLM whose endpoint returns the given (text, finish_reason) replies in turn."""
+def fake(canned, **kwargs):
+    """An LLM whose endpoint returns the given (text, finish_reason) canned in turn."""
     sent = []
 
     async def create(**params):
         sent.append(params)
-        text, finish = replies[len(sent) - 1]
+        text, finish = canned[len(sent) - 1]
         usage = NS(prompt_tokens=1000, completion_tokens=10)
         return NS(choices=[NS(finish_reason=finish, message=NS(content=text))], usage=usage)
 
@@ -56,3 +56,13 @@ def test_spending_cap_holds_across_runs(tmp_path):
     with pytest.raises(BudgetExceeded):
         asyncio.run(again.complete("s", "u"))
     assert len(sent) == 2 and not sent_again
+
+
+def test_a_saved_reply_is_not_paid_for_again_but_still_counted(tmp_path):
+    path = tmp_path / "replies.jsonl"
+    llm, sent = fake([("x", "stop")], replies=Replies(path))
+    first = asyncio.run(llm.complete("s", "u"))
+    again, sent_again = fake([("y", "stop")], replies=Replies(path), ledger=Ledger(tmp_path / "spend.tsv", 0.001))
+    assert asyncio.run(again.complete("s", "u")) == first
+    assert len(sent) == 1 and not sent_again
+    assert again.usage.cost == llm.usage.cost and again.ledger.spent == 0

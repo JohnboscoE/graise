@@ -3,7 +3,7 @@ import asyncio
 import pytest
 
 from graise.dates import MAX, MIN, interval
-from graise.graph import source_sentence, to_stints
+from graise.graph import source_sentence, to_stints, without_abbreviation
 from graise.load import Page
 
 TEXT = "Gibson was MP from 1997 to 2001 . He was again MP from 2005 to 2009 . He liked tea ."
@@ -65,16 +65,33 @@ def test_subject_gets_the_page_name_and_others_are_ignored():
 
 def test_render_says_the_dates_are_checked_and_shows_a_source_once():
     from graise.graph import Fact
-    from graise.query import Lookup, render
+    from graise.query import Lookup, best_first, render
 
     found = [
         Fact("1", "HELD_POSITION", "MP", "1997", "2001", 19970101, 20011231, "He was MP , then chair .", "p"),
         Fact("2", "HELD_POSITION", "Chair", "2001", "..", 20010101, MAX, "He was MP , then chair .", "p"),
     ]
-    text = render("Gibson", found, Lookup(subject="Gibson", types=[], start="2001", end="2001"))
+    asked = Lookup(subject="Gibson", types=[], start="2001", end="2001")
+    text = render("Gibson", best_first(found, None), asked)
     assert "already checked" in text and "already checked" not in render("Gibson", found, None)
     assert text.index("Chair | 2001 to not recorded") < text.index("MP | 1997 to 2001")
     assert text.count("He was MP , then chair .") == 1
+    after_1999, after_2005 = (best_first(found, interval(year, "..")) for year in ("1999", "2005"))
+    assert [f.value for f in after_1999] == ["MP", "Chair"]
+    assert [f.value for f in after_2005] == ["Chair", "MP"]
+
+
+def test_subject_written_by_name_is_still_the_subject():
+    _, columns = to_stints(extract([rel("MP", {"1997/2001": "MP"}, subject="Ian Gibson")]), PAGE)
+    assert len(columns) == 1
+
+
+@pytest.mark.parametrize(
+    "value, stored",
+    [("Patrol Squadron 11 ( VP-11 )", "Patrol Squadron 11"), ("Seimas member (Democratic Labour Party)",) * 2, ("( NAA )",) * 2],
+)
+def test_only_a_trailing_abbreviation_is_dropped(value, stored):
+    assert without_abbreviation(value) == stored
 
 
 def test_source_sentence_is_empty_when_the_wording_is_not_in_the_text():

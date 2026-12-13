@@ -103,3 +103,27 @@ facts whose dates HydraDB has already checked; bracketed abbreviations are copie
 fellowships are filed under MEMBER_OF. v2 fixes all three. The answer prompt is shared, so its change applies to A too.
 
 Budget: the owner capped the whole project at $4, so B is left out and the test run uses a page sample.
+
+### Pilot v2 to v5 (same 20 dev pages, 80 questions; A scored 40.0% EM, 48.2% F1 after the shared prompt change)
+
+| | change | EM | F1 |
+|---|---|---|---|
+| v2 | checked-dates header, bracket rule, names-only extraction | 43.8% | 55.7% |
+| v3 | v2, plus facts kept when extraction names the subject instead of SUBJECT | 43.8% | 57.9% |
+| v4 | back to the v1 extraction prompt, brackets stripped in code | 41.2% | 54.5% |
+| v5 | v4, facts ranked by fit to the asked time | 42.5% | 54.6% |
+
+v5 against A, paired, 95% range over pages:
+
+| slice | n | EM difference | range |
+|---|---|---|---|
+| all | 80 | +2.5 | -10.6 to +13.1 |
+| answerable | 68 | +10.3 | 0.0 to +19.7 |
+| unanswerable | 12 | -41.7 | -71.4 to 0.0 |
+| PEP (P39) | 18, 5 pages | -27.8 | -47.6 to -5.9 |
+
+- Gate (+5 EM) still not met. The differences between v2 and v5 are 1 or 2 questions, so they are noise.
+- D finds more answers but abstains too rarely. A often abstains because retrieval missed, which the unanswerable questions reward.
+- The PEP slice is the product's use case and D is behind on it. It needs more dev pages before any claim.
+- These 20 pages have now been tuned on four times. Any further choice needs fresh dev pages.
+- At about 260 test questions the range is roughly 6 points either way, so a small lead could not be shown.

@@ -26,8 +26,8 @@ Skip facts without a date. Never guess a date.
 Each fact is a relation from "{SUBJECT}" (the page's subject, whatever the passage calls it) to the other side:
 - type: one of the listed types.
 - to_entity: short name of the other side, at most 6 words.
-- properties: one entry per period the fact held. Key "start/end", value the full name of the other side copied
-  from the passage: the name only, without dates, descriptions or an abbreviation in brackets.
+- properties: one entry per period the fact held. Key "start/end", value the complete name of the other side,
+  copied exactly from the passage, without dates.
 start and end are YYYY, YYYY-MM or YYYY-MM-DD, or ".." if not stated: "joined in 1999" is 1999/.., "chair in 1999"
 is 1999/1999. If one post, team, owner or employer follows another, the first ends when the next starts.
 

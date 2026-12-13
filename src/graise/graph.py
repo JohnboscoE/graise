@@ -29,13 +29,13 @@ RELATIONS = {
     "EDUCATED_AT": ("Organization", "school, college or university the subject attended"),
     "SPOUSE_OF": ("Person", "husband, wife or partner"),
     "MEMBER_OF_PARTY": ("Party", "political party"),
-    "MEMBER_OF": ("Organization", "group, band, society, committee or other body the subject belonged to, unless it is an honour"),
+    "MEMBER_OF": ("Organization", "group, band, society, committee or other body the subject belonged to"),
     "LED_BY": ("Person", "chair, head, mayor, director, head coach or chief executive of the subject"),
     "OWNED_BY": ("Organization", "owner or parent organization of the subject"),
-    "OPERATED_BY": ("Organization", "railway, airline, company or body that operated, used or ran the subject"),
+    "OPERATED_BY": ("Organization", "operator, user or maintainer of the subject"),
     "LOCATED_IN": ("Place", "place where the subject lived, worked, was based or lay"),
     "NAMED": ("Name", "name the subject had"),
-    "HAS_STATUS": ("Status", "award, honour, fellowship, title, league, class, status or designation the subject received or had"),
+    "HAS_STATUS": ("Status", "status, class, league, award or designation of the subject"),
     "OTHER": ("Thing", "any other dated fact about the subject"),
 }
 PERSON_ONLY = {"HELD_POSITION", "PLAYED_FOR", "COACHED", "EMPLOYED_BY", "EDUCATED_AT", "SPOUSE_OF", "MEMBER_OF_PARTY"}
@@ -79,6 +79,17 @@ def source_sentence(text: str, value: str, start: str, end: str) -> str:
     return max(named, key=lambda s: sum(y in s for y in years), default="").strip()
 
 
+def without_abbreviation(value: str) -> str:
+    """"North American Aviation ( NAA )" is stored as "North American Aviation"."""
+    return re.sub(r"\s*\(\s*[A-Z][\w-]{1,14}\s*\)$", "", value) or value
+
+
+def is_subject(name: str | None, page: Page) -> bool:
+    """Extraction is told to write SUBJECT but sometimes writes the name, or a part of it."""
+    words = {w for w in re.findall(r"\w+", page.name.lower()) if len(w) > 2}
+    return name == SUBJECT or bool(words & set(re.findall(r"\w+", (name or "").lower())))
+
+
 def to_stints(extracted: Extraction, page: Page) -> tuple[Extraction, list[dict]]:
     """Give every period of an extracted relation its own relation.
 
@@ -90,14 +101,15 @@ def to_stints(extracted: Extraction, page: Page) -> tuple[Extraction, list[dict]
     names = {entity_id(e.type, e.name): e.name for e in extracted.entities}
     found = []
     for relation in extracted.relations:
-        if names.get(relation.from_entity) != SUBJECT or names.get(relation.to_entity) in (None, SUBJECT):
+        if not is_subject(names.get(relation.from_entity), page) or names.get(relation.to_entity) in (None, SUBJECT):
             continue
         kind = relation.type if relation.type in RELATIONS else "OTHER"
         for period, wording in relation.properties.items():
             start, sep, end = (part.strip() for part in period.partition("/"))
             dates = interval(start, end) if sep else None
             if dates and isinstance(wording, str) and wording.strip():
-                found.append((relation, kind, names[relation.to_entity], start, end, dates, wording.strip()))
+                value = without_abbreviation(wording.strip())
+                found.append((relation, kind, names[relation.to_entity], start, end, dates, value))
 
     person = any(kind in PERSON_ONLY for _, kind, *_ in found)
     subject = EntityInput(

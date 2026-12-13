@@ -7,7 +7,7 @@ from pydantic import BaseModel
 from selfgraph import SelfGraph
 
 from .answer import Answer, answer
-from .dates import MAX, interval
+from .dates import MAX, MIN, interval
 from .graph import RELATIONS, Fact, facts
 from .llm import LLM, Usage
 from .load import Question
@@ -32,17 +32,38 @@ class Lookup(BaseModel):
     end: str
 
 
-def render(name: str, found: list[Fact], lookup: Lookup | None) -> str:
-    """One subject's facts as the model sees them, the most recently begun first."""
+def best_first(found: list[Fact], window: tuple[int, int] | None) -> list[Fact]:
+    """Facts that fit the asked time best come first: true for most of it, with a recorded end, begun latest.
+
+    "After 1993" asks about the time right after 1993, so with one side open only the other side counts."""
+    if window is None:
+        return sorted(found, key=lambda f: (-f.low, f.high))
+    low, high = window
+    if high == MAX:
+        high = low
+    elif low == MIN:
+        low = high
+
+    def fit(f: Fact) -> tuple:
+        shared = max(0, min(f.high, high) - max(f.low, low) + 1) / (high - low + 1)
+        return -round(shared, 1), f.high == MAX, -f.low
+
+    return sorted(found, key=fit)
+
+
+def render(name: str, found: list[Fact], lookup: Lookup | None, other_types: bool = False) -> str:
+    """One subject's facts as the model sees them, best first."""
     if lookup:
         checked = (
             f"the database found these facts for {lookup.start} to {lookup.end}. Their dates are already checked: each "
-            "overlaps that time. One without a recorded end may have ended before it."
+            "overlaps that time. The best fit comes first. One without a recorded end may have ended before it."
         )
     else:
         checked = "facts from the database, at any time."
+    if other_types:
+        checked += " None is filed under the type asked for, but the answer may be filed under another type."
     lines, shown = [f"{name}: {checked}"], set()
-    for fact in sorted(found, key=lambda f: (-f.low, f.high)):
+    for fact in found:
         kind = fact.relation.replace("_", " ").lower()
         period = f"{fact.start if fact.low else 'not recorded'} to {fact.end if fact.high != MAX else 'not recorded'}"
         lines.append(f"- {kind}: {fact.value} | {period}" + (f" | {fact.source}" if fact.source not in shown else ""))
@@ -82,7 +103,8 @@ class Graise:
             return Answer("", "", usage, seconds, trace)
         names = dict.fromkeys(name for name, _ in found)
         context = "\n\n".join(
-            render(n, [f for name, f in found if name == n], lookup if window else None) for n in names
+            render(n, best_first([f for name, f in found if name == n], window), lookup if window else None, not wanted)
+            for n in names
         )
         prediction, used = await answer(self.llm, question.text, context)
         total = Usage()

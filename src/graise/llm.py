@@ -2,6 +2,8 @@
 model, settings and accounting are the same everywhere."""
 
 import asyncio
+import hashlib
+import json
 import os
 import time
 from dataclasses import asdict, dataclass, field, replace
@@ -11,7 +13,7 @@ from typing import TypeVar
 from openai import APIConnectionError, APIStatusError, AsyncOpenAI, RateLimitError
 from pydantic import BaseModel, ValidationError
 
-from .config import HOME, load_env
+from .config import CACHE, HOME, load_env
 
 DEFAULT_MODEL = "qwen/qwen4-35b-a3b"
 LEDGER = HOME / "spend.tsv"
@@ -54,15 +56,41 @@ class Usage:
             setattr(self, name, getattr(self, name) + value)
 
 
+class Replies:
+    """Replies already paid for, with what they used. Temperature is 0, so asking again only costs money."""
+
+    def __init__(self, path: Path) -> None:
+        self.path = path
+        lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+        self.known = {row["key"]: row for row in map(json.loads, lines)}
+
+    @staticmethod
+    def key(*parts) -> str:
+        return hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()
+
+    def get(self, key: str) -> tuple[str, Usage] | None:
+        row = self.known.get(key)
+        return (row["text"], Usage(**row["usage"])) if row else None
+
+    def put(self, key: str, text: str, usage: Usage) -> None:
+        self.known[key] = row = {"key": key, "text": text, "usage": asdict(usage)}
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self.path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
 @dataclass
 class LLM:
-    """Temperature 0, reasoning off. Counts every call, including ones whose output is rejected."""
+    """Temperature 0, reasoning off. Counts every call, including ones whose output is rejected.
+
+    A saved reply counts with the tokens, cost and time of the original call, so reports do not change on a rerun."""
 
     model: str
     client: AsyncOpenAI
     prices: tuple[float, float] | None = None  # USD per million tokens in, out; used when the provider bills no cost
     concurrency: int = 8
     ledger: Ledger | None = None
+    replies: Replies | None = None
     usage: Usage = field(default_factory=Usage)
 
     def __post_init__(self) -> None:
@@ -82,6 +110,7 @@ class LLM:
             prices=tuple(float(p) for p in prices.split(",")) if prices else None,
             concurrency=concurrency,
             ledger=Ledger(LEDGER, float(os.environ["LLM_BUDGET"]) if os.environ.get("LLM_BUDGET") else None),
+            replies=Replies(CACHE / "replies.jsonl"),
         )
 
     def fork(self) -> "LLM":
@@ -111,6 +140,10 @@ class LLM:
                 "type": "json_schema",
                 "json_schema": {"name": "reply", "schema": schema},
             }
+        key = Replies.key(self.model, system, user, schema, max_tokens)
+        if self.replies and (saved := self.replies.get(key)):
+            self.usage.add(saved[1])
+            return saved
         for attempt in range(6):
             async with self._slots:
                 if self.ledger:
@@ -144,7 +177,10 @@ class LLM:
             self.ledger.add(self.model, used)
         if reply.choices[0].finish_reason == "length":
             raise ValueError(f"reply cut off at {max_tokens} tokens")
-        return reply.choices[0].message.content or "", used
+        text = reply.choices[0].message.content or ""
+        if self.replies:
+            self.replies.put(key, text, used)
+        return text, used
 
     async def parse(self, system: str, user: str, output: type[T], max_tokens: int = 8192) -> tuple[T, Usage]:
         """Get a reply that validates as the given type, asking once more if it does not."""
