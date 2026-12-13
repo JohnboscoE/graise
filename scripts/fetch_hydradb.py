@@ -11,6 +11,8 @@ import os
 import sys
 import tarfile
 import tempfile
+import time
+import urllib.error
 import urllib.request
 
 REPO = "hydra-db/hydradb"
@@ -53,6 +55,17 @@ def fetch(path: str, token: str, digest: str, out) -> None:
 def main() -> None:
     dest = sys.argv[1]
     os.makedirs(os.path.dirname(dest), exist_ok=True)
+    for wait in (2, 5, 10, 20, None):
+        try:
+            return install(dest)
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as exc:
+            if wait is None:
+                sys.exit(f"Could not download HydraDB from ghcr.io ({exc}). Check the connection and run it again.")
+            print(f"ghcr.io did not answer ({exc}); trying again in {wait} s", flush=True)
+            time.sleep(wait)
+
+
+def install(dest: str) -> None:
     with opener.open(f"https://ghcr.io/token?scope=repository:{REPO}:pull", timeout=60) as resp:
         token = json.load(resp)["token"]
     with tempfile.TemporaryFile() as manifest_file:
