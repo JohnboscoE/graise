@@ -6,6 +6,8 @@ each role with its dates and checks them.
 Built for *Prove It: the HydraDB Hackathon*, on [HydraDB](https://github.com/hydra-db/hydradb) and
 [SelfGraph](https://github.com/hydra-db/selfgraph).
 
+**Try it in your browser: [graise.vercel.app](https://graise.vercel.app)**
+
 > **Result:** on 227 questions from TimeQA's hard test file, Graise gets 51.1% exactly right and vector RAG 41.4%, with the
 > same pages, model and answer prompt. The lead is 9.7 points (95% range 1.8 to 17.7). It costs over four times as much
 > per question, and it answers too often when the benchmark says there is no answer.
@@ -28,8 +30,8 @@ If HydraDB reports missing libraries, run `sudo apt-get install -y libgraphblas-
 you already run (0.5.0 or newer), copy `.env.example` to `.env` and fill in both.
 
 The demo covers eight people. Pick one and a date, and it answers yes, no, possibly or nothing on record, with the
-dates and, for nearly every role, the sentence it came from. An online copy runs the same date check on facts saved from HydraDB, because its
-host cannot keep a HydraDB node running.
+dates and, for nearly every role, the sentence it came from. The [online copy](https://graise.vercel.app) runs the same date check
+on facts saved from HydraDB, because its host cannot keep a HydraDB node running. `make demo` asks HydraDB itself.
 
 ## Engineering
 
