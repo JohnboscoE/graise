@@ -15,7 +15,7 @@ export function Compare({ person }: { person: Person }) {
     <section className="mt-24">
       <h2 className="text-3xl font-semibold tracking-tight">Benchmark questions about {person.name}</h2>
       <p className="mt-3 max-w-[68ch] text-ink/80">
-        Recorded answers from both systems, given the same pages and the same language model. “Match” means the wording is
+        Recorded answers to practice questions from both systems, given the same pages and the same language model. “Match” means the wording is
         the same as the benchmark’s answer, so a right answer worded differently counts as no match.
       </p>
       <div className="mt-6 overflow-x-auto rounded-3xl bg-white ring-1 ring-ink/10">

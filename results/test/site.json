@@ -1,0 +1,32 @@
+{
+  "label": "This is the final test.",
+  "questions": 227,
+  "pages": 55,
+  "rows": [
+    {
+      "name": "Exact match",
+      "rag": "41.4%",
+      "graise": "51.1%"
+    },
+    {
+      "name": "Partial match (F1)",
+      "rag": "50.7%",
+      "graise": "62.5%"
+    },
+    {
+      "name": "Partial match, questions with an answer",
+      "rag": "45.4%",
+      "graise": "63.7%"
+    },
+    {
+      "name": "Exact match, public offices",
+      "rag": "22.0%",
+      "graise": "43.9%"
+    },
+    {
+      "name": "Exact match, questions without an answer",
+      "rag": "83.9%",
+      "graise": "54.8%"
+    }
+  ]
+}

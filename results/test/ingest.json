@@ -1,0 +1,17 @@
+{
+  "split": "test",
+  "model": "qwen3.8-max",
+  "namespace": "graise-test-qwen3-8-max-c13d4d11",
+  "pages": 55,
+  "facts": 1157,
+  "failed_chunks": 0,
+  "usage": {
+    "calls": 76,
+    "tokens_in": 167909,
+    "tokens_out": 52994,
+    "cost": 0.653782,
+    "seconds": 959.528867900015
+  },
+  "extract_wall_seconds": 1.6,
+  "write_seconds": 18.4
+}

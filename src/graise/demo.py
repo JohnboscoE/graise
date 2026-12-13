@@ -147,7 +147,7 @@ if __name__ == "__main__":
     parser.add_argument("--export", nargs="+", metavar="NAME", help="rebuild demo/people.json from saved extractions")
     parser.add_argument("--split", default="dev")
     parser.add_argument("--model", default="qwen3.8-max")
-    parser.add_argument("--run", default="pilot/dev30")
+    parser.add_argument("--run", default="dev")
     args = parser.parse_args()
     if args.export:
         export(args.export, args.split, args.model, args.run)

@@ -6,7 +6,9 @@ each role with its dates and checks them.
 Built for *Prove It: the HydraDB Hackathon*, on [HydraDB](https://github.com/hydra-db/hydradb) and
 [SelfGraph](https://github.com/hydra-db/selfgraph).
 
-> **Status:** the scores below are from practice (dev) questions. The final test run has not been done yet.
+> **Result:** on 227 questions from TimeQA's hard test file, Graise gets 51.1% exactly right and vector RAG 41.4%, with the
+> same pages, model and answer prompt. The lead is 9.7 points (95% range 1.8 to 17.7). It costs about four times as much
+> per question, and it answers too often when the benchmark says there is no answer.
 
 ## Try it
 
@@ -54,38 +56,51 @@ dated questions over Wikipedia pages. Both sides get the same pages, the same mo
 the same answer prompt. The baseline retrieves the 5 nearest paragraphs with `bge-small-en-v1.5`. Scoring uses TimeQA's
 own functions.
 
-Practice run: 124 questions on 30 dev pages, 20 drawn at random plus 10 more drawn from pages about political offices.
-Ranges are 95%, resampled by page. Full tables, with examples: [results/dev/summary.md](results/dev/summary.md).
+**Final test:** 227 questions on 55 pages drawn at random from the test file. The plan was
+[committed before the run](NOTES.md), the model was asked once, and nothing was changed afterwards. Ranges are 95%,
+resampled by page. Full tables, with examples: [results/test/summary.md](results/test/summary.md).
 
 | | Vector RAG | Graise | Difference |
 |---|---|---|---|
-| Exact match, all | 37.1% | 41.1% | +4.0 (-4.1 to +11.7) |
-| F1, all | 43.7% | 53.5% | **+9.8 (+1.9 to +18.0)** |
-| F1, questions with an answer | 43.6% | 57.8% | **+14.3 (+5.3 to +23.3)** |
-| Exact match, political offices | **38.7%** | 35.5% | -3.2 (-14.5 to +9.2) |
-| Exact match, questions with no answer | **44.4%** | 27.8% | -16.7 (-33.3 to -4.8) |
+| **Exact match, all** | 41.4% | **51.1%** | **+9.7 (+1.8 to +17.7)** |
+| **F1, all** | 50.7% | **62.5%** | **+11.8 (+4.5 to +19.5)** |
+| Exact match, questions with an answer (196) | 34.7% | **50.5%** | +15.8 (+7.7 to +24.5) |
+| Exact match, political offices (41, on 11 pages) | 22.0% | **43.9%** | +22.0 (+5.3 to +41.5) |
+| Exact match, questions with no answer (31) | **83.9%** | 54.8% | -29.0 (-51.6 to -6.9) |
 | Cost per question, answering only | **$0.0011** | $0.0020 | |
-| Cost per question, with building the graph | **$0.0011** | $0.0054 | |
-| Time per question, typical | **1.5 s** | 3.4 s | |
+| Cost per question, with building the graph | **$0.0011** | $0.0049 | |
+| Time per question, typical (slowest 5% from) | **1.4 s** (2.1 s) | 3.4 s (4.5 s) | |
 
-What this shows:
+**Does the date check itself help?** We ran Graise again without it: HydraDB returned all of the person's facts of the right kind and
+the model compared the dates itself.
 
-- Graise is better at finding the answer when there is one.
-- It is worse at staying silent when the benchmark says there is no answer, and it costs more and takes longer.
-- A lead in exact match is not shown, and neither is any lead on political offices, the case we care about most.
-- **The date check alone is not shown to raise the score.** When HydraDB returns every fact of the right kind and the model
-  compares the dates itself, exact match is 39.5%, a difference of 1.6 points (-2.3 to +5.6). On these pages the gain over
-  vector RAG comes mostly from storing dated facts per person. The check does make each question's context a quarter smaller, and
-  the demo relies on it to answer without a model.
+| Exact match | With the check | Without | Difference |
+|---|---|---|---|
+| All questions | 51.1% | 52.4% | -1.3 (-5.4 to +2.9) |
+| Political offices (41) | 43.9% | 34.1% | +9.8 (+2.3 to +20.0) |
+
+- Over all questions the check does not raise the score. Most of the gain over vector RAG comes from storing dated facts
+  per person.
+- On political offices it did help, where people hold many overlapping posts. That is 4 questions on a small group, and the
+  practice run did not show it, so treat it as a lead to follow, not as proven.
+- The check makes each question's context about a fifth smaller, and the demo relies on it to answer without a model.
+
+**Where Graise loses.** When the benchmark says there is no answer, Graise too often gives one. Many of its facts have no recorded
+end, so "signed in 2010" still counts as possible in 2013.
+
+The practice results are in [results/dev/summary.md](results/dev/summary.md). They pointed the same way, but did not show
+a lead in exact match (+4.0, -4.1 to +11.7) or on political offices.
 
 ### Run it again
 
-`make eval` recomputes the retrieval, the HydraDB queries and every score, then says how many answers match the
-published ones. The model's replies, with their cost and time, are read from the files in `results/`, so it needs no key.
+`make eval` repeats the final test: the retrieval, the HydraDB queries and every score are computed again, and it says how many answers
+match the published ones. The model's replies, with their cost and time, are read from the files in `results/`, so it
+needs no key.
 
 ```bash
-make report                  # only the tables, from the recorded answers
-make eval FRESH=try1         # ask the model everything again: needs LLM_ settings in .env, about $1 at the public price
+make report                 # only the tables, from the recorded answers
+make eval SPLIT=dev         # the practice run
+make eval FRESH=try1        # ask the model everything again: needs LLM_ settings in .env, about $1.60 at the public price
 ```
 
 ## Go-to-market
@@ -106,10 +121,9 @@ in for them here because roles are written the same way, as periods in running t
 
 ## Limits
 
-- The practice pages were used for tuning, so expect the final scores to differ.
 - Some TimeQA questions marked as having no answer do have one on the page. We keep the official scores.
-- Eight pages appear in both TimeQA's dev and test files.
-- The budget allows a fixed page sample, not the full test file.
+- Eight pages appear in both TimeQA's dev and test files. None of them is in our test sample.
+- The budget allowed a random sample of 55 test pages, not the whole file (3,078 questions).
 - Temperature 0 does not make a model fully repeatable, so `FRESH` runs can differ a little.
 - The scored runs used a model endpoint from another hackathon that is not open to everyone. Any OpenAI-compatible
   endpoint works: set the `LLM_` values in `.env`.

@@ -1000,9 +1000,9 @@
    {
     "question": "Paul Révoil took which position in Mar 1901?",
     "expected": [],
-    "rag": "",
+    "rag": "Governor General of Algeria",
     "graise": "Governor General of Algeria",
-    "rag_correct": true,
+    "rag_correct": false,
     "graise_correct": false
    },
    {

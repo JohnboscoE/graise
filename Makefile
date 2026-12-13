@@ -3,11 +3,12 @@ SHELL := /bin/bash
 GRAISE_HOME ?= $(HOME)/.graise
 export GRAISE_HOME
 export PYTHONPATH := src
-SPLIT ?= dev
+# test is the published final test, dev the practice questions.
+SPLIT ?= test
 # Size of the fixed page sample; `PAGES=` means the whole split.
-PAGES ?= 20
-# Pages about political offices added to the sample, because that is the case Graise is for.
-OFFICES ?= 10
+PAGES ?= $(if $(filter test,$(SPLIT)),55,20)
+# Pages about political offices added to the practice sample, because that is the case Graise is for.
+OFFICES ?= $(if $(filter test,$(SPLIT)),0,10)
 SAMPLE = --split $(SPLIT) $(if $(PAGES),--pages $(PAGES) --offices $(OFFICES))
 # A rerun gets its own folder, so that it can be compared with the published results/<split>.
 OUT ?= results/rerun/$(SPLIT)

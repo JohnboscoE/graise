@@ -197,3 +197,18 @@ returned them, through the same verdict code. The site says so.
 - Conditions A, D and E, with the prompts, settings and code of this commit. Main comparison: D minus A, exact match and F1.
 - It is run once and published whatever it shows. Nothing is tuned afterwards. The model is asked 4 questions at a time,
   then the run is replayed one at a time from the saved replies, so that search time is measured cleanly.
+
+## Sun 13 Dec: final test result
+
+Run once at commit `1f7e653` with the plan above: 883 replies asked for, no failed chunks, 839 s. The replay from the saved
+replies gave the same 681 answers. Total spent: $3.73 of $4. No more model calls are planned.
+
+| | A | D | E |
+|---|---|---|---|
+| EM, all (227) | 41.4% | 51.1% | 52.4% |
+| F1, all | 50.7% | 62.5% | 62.2% |
+
+- D minus A: +9.7 EM points [+1.8, +17.7], +11.8 F1 [+4.5, +19.5]. The +5 gate is met by the estimate, not by the whole range.
+- D minus E: -1.3 EM [-5.4, +2.9]. The date filter does not raise accuracy overall. On political offices it is +9.8
+  [+2.3, +20.0], but that is 41 questions on 11 pages, one of several groups looked at, and dev did not show it.
+- D is worse on questions with no answer: 54.8% against 83.9%.
