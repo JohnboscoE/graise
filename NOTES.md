@@ -188,3 +188,12 @@ returned them, through the same verdict code. The site says so.
 - Condition E (no date filter) ran for the first time: 39.5% EM, 52.6% F1. D minus E is +1.6 EM points [-2.3, +5.6].
   The ablation does not show that the interval query raises accuracy. Do not claim it does.
 - `make eval` with no key: 482 of 482 replies came from the saved ones, 58 s with embeddings cached. Spent so far: $2.12 of $4.
+
+## Sun 13 Dec: plan for the final test, written before running it
+
+- `make eval SPLIT=test PAGES=55 OFFICES=0`: 55 pages drawn at random (seed 13) from `test.hard.json`, all 227 of their
+  questions (41 about political offices, 31 with no answer). No office pages are added, so the scores stand for the file.
+- 55 pages is what the rest of the $4 budget covers. None of them is in the dev file.
+- Conditions A, D and E, with the prompts, settings and code of this commit. Main comparison: D minus A, exact match and F1.
+- It is run once and published whatever it shows. Nothing is tuned afterwards. The model is asked 4 questions at a time,
+  then the run is replayed one at a time from the saved replies, so that search time is measured cleanly.
