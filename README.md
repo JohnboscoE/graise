@@ -7,7 +7,7 @@ Built for *Prove It: the HydraDB Hackathon*, on [HydraDB](https://github.com/hyd
 [SelfGraph](https://github.com/hydra-db/selfgraph).
 
 > **Result:** on 227 questions from TimeQA's hard test file, Graise gets 51.1% exactly right and vector RAG 41.4%, with the
-> same pages, model and answer prompt. The lead is 9.7 points (95% range 1.8 to 17.7). It costs about four times as much
+> same pages, model and answer prompt. The lead is 9.7 points (95% range 1.8 to 17.7). It costs over four times as much
 > per question, and it answers too often when the benchmark says there is no answer.
 
 ## Try it
@@ -85,8 +85,8 @@ the model compared the dates itself.
   practice run did not show it, so treat it as a lead to follow, not as proven.
 - The check makes each question's context about a fifth smaller, and the demo relies on it to answer without a model.
 
-**Where Graise loses.** When the benchmark says there is no answer, Graise too often gives one. Many of its facts have no recorded
-end, so "signed in 2010" still counts as possible in 2013.
+**Where Graise loses.** It gave an answer to 14 of the 31 questions that have none. In 8 of those 14, it had found a fact with no
+recorded end: "signed in 2010" still counts as possible in 2013.
 
 The practice results are in [results/dev/summary.md](results/dev/summary.md). They pointed the same way, but did not show
 a lead in exact match (+4.0, -4.1 to +11.7) or on political offices.
