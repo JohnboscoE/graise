@@ -63,5 +63,19 @@ def test_subject_gets_the_page_name_and_others_are_ignored():
     assert {(e.type, e.name) for e in out.entities} == {("Person", "Ian Gibson (politician)"), ("Position", "MP")}
 
 
+def test_render_says_the_dates_are_checked_and_shows_a_source_once():
+    from graise.graph import Fact
+    from graise.query import Lookup, render
+
+    found = [
+        Fact("1", "HELD_POSITION", "MP", "1997", "2001", 19970101, 20011231, "He was MP , then chair .", "p"),
+        Fact("2", "HELD_POSITION", "Chair", "2001", "..", 20010101, MAX, "He was MP , then chair .", "p"),
+    ]
+    text = render("Gibson", found, Lookup(subject="Gibson", types=[], start="2001", end="2001"))
+    assert "already checked" in text and "already checked" not in render("Gibson", found, None)
+    assert text.index("Chair | 2001 to not recorded") < text.index("MP | 1997 to 2001")
+    assert text.count("He was MP , then chair .") == 1
+
+
 def test_source_sentence_is_empty_when_the_wording_is_not_in_the_text():
     assert source_sentence(TEXT, "Chair", "1997", "2001") == ""

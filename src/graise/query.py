@@ -7,7 +7,7 @@ from pydantic import BaseModel
 from selfgraph import SelfGraph
 
 from .answer import Answer, answer
-from .dates import interval
+from .dates import MAX, interval
 from .graph import RELATIONS, Fact, facts
 from .llm import LLM, Usage
 from .load import Question
@@ -32,11 +32,22 @@ class Lookup(BaseModel):
     end: str
 
 
-def line(fact: Fact) -> str:
-    """One fact as the model sees it."""
-    kind = fact.relation.replace("_", " ").lower()
-    period = f"{fact.start if fact.low else 'unknown'} to {fact.end if fact.end != '..' else 'unknown'}"
-    return f"- {kind}: {fact.value} | {period} | {fact.source}"
+def render(name: str, found: list[Fact], lookup: Lookup | None) -> str:
+    """One subject's facts as the model sees them, the most recently begun first."""
+    if lookup:
+        checked = (
+            f"the database found these facts for {lookup.start} to {lookup.end}. Their dates are already checked: each "
+            "overlaps that time. One without a recorded end may have ended before it."
+        )
+    else:
+        checked = "facts from the database, at any time."
+    lines, shown = [f"{name}: {checked}"], set()
+    for fact in sorted(found, key=lambda f: (-f.low, f.high)):
+        kind = fact.relation.replace("_", " ").lower()
+        period = f"{fact.start if fact.low else 'not recorded'} to {fact.end if fact.high != MAX else 'not recorded'}"
+        lines.append(f"- {kind}: {fact.value} | {period}" + (f" | {fact.source}" if fact.source not in shown else ""))
+        shown |= {fact.source, ""}
+    return "\n".join(lines)
 
 
 class Graise:
@@ -70,7 +81,9 @@ class Graise:
         if not found:  # nothing recorded for that person and time: abstain without another call
             return Answer("", "", usage, seconds, trace)
         names = dict.fromkeys(name for name, _ in found)
-        context = "\n\n".join(f"{n}\n" + "\n".join(line(f) for name, f in found if name == n) for n in names)
+        context = "\n\n".join(
+            render(n, [f for name, f in found if name == n], lookup if window else None) for n in names
+        )
         prediction, used = await answer(self.llm, question.text, context)
         total = Usage()
         total.add(usage)

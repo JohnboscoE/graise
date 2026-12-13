@@ -90,3 +90,16 @@ Claude Haiku, so finding 4 above no longer applies.
 - So our budget covers a pilot on qwen3.8-max but not the full runs. First check whether
   the endpoint also serves a cheaper Qwen.
 - Judges can't use that endpoint. The final model must also be available publicly.
+
+### Pilot v1 (13 Dec, 20 fixed dev pages, 80 questions, qwen3.8-max)
+
+| | EM | F1 | abstained | cost per question | p50 time |
+|---|---|---|---|---|---|
+| A vector RAG | 37.5% | 46.5% | 31 | $0.0011 | 1.4 s |
+| D Graise | 37.5% | 53.2% | 18 | $0.0020 | 3.4 s |
+
+Gate (D at least 5 EM points above A) not met. Causes found by reading D's errors: the model refuses
+facts whose dates HydraDB has already checked; bracketed abbreviations are copied into answers;
+fellowships are filed under MEMBER_OF. v2 fixes all three. The answer prompt is shared, so its change applies to A too.
+
+Budget: the owner capped the whole project at $4, so B is left out and the test run uses a page sample.

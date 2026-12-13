@@ -5,8 +5,9 @@ from dataclasses import dataclass, field
 from .llm import LLM, Usage
 
 SYSTEM = """You answer questions about people and organizations from the given context only.
-- The question names a time. Use a fact only if it was true at that time.
-- Reply with the answer alone: the shortest complete name or phrase, copied exactly as the context writes it.
+- The question names a time. Use a fact only if it was true during at least part of that time.
+- Reply with the answer alone: the shortest complete name or phrase, copied as the context writes it,
+  without an abbreviation in brackets after it.
 - If several answers are correct, reply with one.
 - If the context does not give an answer for that time, reply NONE."""
 

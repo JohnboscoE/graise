@@ -29,13 +29,13 @@ RELATIONS = {
     "EDUCATED_AT": ("Organization", "school, college or university the subject attended"),
     "SPOUSE_OF": ("Person", "husband, wife or partner"),
     "MEMBER_OF_PARTY": ("Party", "political party"),
-    "MEMBER_OF": ("Organization", "group, band, society, committee or other body the subject belonged to"),
+    "MEMBER_OF": ("Organization", "group, band, society, committee or other body the subject belonged to, unless it is an honour"),
     "LED_BY": ("Person", "chair, head, mayor, director, head coach or chief executive of the subject"),
     "OWNED_BY": ("Organization", "owner or parent organization of the subject"),
-    "OPERATED_BY": ("Organization", "operator, user or maintainer of the subject"),
+    "OPERATED_BY": ("Organization", "railway, airline, company or body that operated, used or ran the subject"),
     "LOCATED_IN": ("Place", "place where the subject lived, worked, was based or lay"),
     "NAMED": ("Name", "name the subject had"),
-    "HAS_STATUS": ("Status", "status, class, league, award or designation of the subject"),
+    "HAS_STATUS": ("Status", "award, honour, fellowship, title, league, class, status or designation the subject received or had"),
     "OTHER": ("Thing", "any other dated fact about the subject"),
 }
 PERSON_ONLY = {"HELD_POSITION", "PLAYED_FOR", "COACHED", "EMPLOYED_BY", "EDUCATED_AT", "SPOUSE_OF", "MEMBER_OF_PARTY"}
