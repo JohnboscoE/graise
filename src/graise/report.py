@@ -133,6 +133,8 @@ def markdown(s: dict, questions: list[Question], runs: dict[str, dict[str, dict]
             "",
             table(["", "Questions", "Exact match, points", "F1, points", "Won / lost"], rows),
         ]
+        if pair == "D-E":
+            out += ["", "Without the date check, HydraDB returns all of the person's facts of that kind and the model compares the dates itself."]
     out += [
         "",
         "Ranges are 95%, from resampling whole pages 2,000 times, because questions on one page are not independent. A range "

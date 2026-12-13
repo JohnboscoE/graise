@@ -178,3 +178,13 @@ message) and a dropped network (the download now retries).
 
 Online copy: Vercel cannot keep a HydraDB node running, so `api/` answers from `demo/hosted.json`, the facts as HydraDB
 returned them, through the same verdict code. The site says so.
+
+## Sun 13 Dec: make eval, and two corrections
+
+- The 30 dev pages are 20 random ones plus 10 drawn from the remaining pages about political offices. The first README
+  called them "30 dev pages". `--offices 10` now reproduces the same 124 questions, and the report states the rule.
+- In the earlier dev table, vector RAG searched 20 pages for 80 of the questions and 30 for the other 44. Now it searches
+  all 30 for every question: A went from 38.7% to 37.1% EM. D did not change (41.1%).
+- Condition E (no date filter) ran for the first time: 39.5% EM, 52.6% F1. D minus E is +1.6 EM points [-2.3, +5.6].
+  The ablation does not show that the interval query raises accuracy. Do not claim it does.
+- `make eval` with no key: 482 of 482 replies came from the saved ones, 58 s with embeddings cached. Spent so far: $2.12 of $4.

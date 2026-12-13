@@ -1,0 +1,17 @@
+{
+  "split": "dev",
+  "model": "qwen3.8-max",
+  "namespace": "graise-dev-qwen3-8-max-c13d4d11",
+  "pages": 30,
+  "facts": 701,
+  "failed_chunks": 0,
+  "usage": {
+    "calls": 46,
+    "tokens_in": 107826,
+    "tokens_out": 33702,
+    "cost": 0.417864,
+    "seconds": 737.6320238999988
+  },
+  "extract_wall_seconds": 0.3,
+  "write_seconds": 13.6
+}

@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-13",
+  "commit": "68196a0383bdfa2b9eaee90690c31d7de476f405",
+  "uncommitted_code": false,
+  "split": "dev",
+  "pages": 20,
+  "office_pages_added": 10,
+  "data_sha256": {
+    "dev.hard.json": "de3d9f714ed4656f967847470e07180cb08b9339bc4ac365f8a7f9b621b789f0"
+  },
+  "model": "qwen3.8-max",
+  "endpoint": null,
+  "usd_per_million_tokens": [
+    2.0,
+    6.0
+  ],
+  "embedder": "BAAI/bge-small-en-v1.5",
+  "passages": 5,
+  "workers": 1,
+  "fresh": null,
+  "replies": {
+    "saved_earlier": 482,
+    "asked_now": 0
+  }
+}
