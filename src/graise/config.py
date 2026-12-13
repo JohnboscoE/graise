@@ -9,6 +9,11 @@ RESULTS = ROOT / "results"
 HOME = Path(os.environ.get("GRAISE_HOME") or Path.home() / ".graise")
 CACHE = HOME / "cache"
 
+# LLM_FRESH=<name> pays for every reply again: saved replies are ignored, and the new ones and their graph are kept
+# apart under that name.
+FRESH = os.environ.get("LLM_FRESH", "")
+REPLIES = CACHE / (f"fresh-{FRESH}" if FRESH else "") / "replies.jsonl"
+
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
 
 

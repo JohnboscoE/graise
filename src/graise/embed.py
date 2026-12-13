@@ -1,7 +1,7 @@
 """Passage vectors for the vector RAG baseline, cached on disk and resumable."""
 
+import argparse
 import hashlib
-import sys
 import time
 
 import numpy as np
@@ -55,6 +55,10 @@ def vectors(split: str, items: list[Passage]) -> np.ndarray:
 
 
 if __name__ == "__main__":
-    split, count = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else None
-    _, chosen = sample_pages(*load(split), count)
-    print(f"{split}: ready, shape {vectors(split, passages(chosen)).shape}")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--split", choices=["dev", "test"], default="dev")
+    parser.add_argument("--pages", type=int)
+    parser.add_argument("--offices", type=int, default=0)
+    args = parser.parse_args()
+    _, chosen = sample_pages(*load(args.split), args.pages, args.offices)
+    print(f"{args.split}: ready, shape {vectors(args.split, passages(chosen)).shape}")

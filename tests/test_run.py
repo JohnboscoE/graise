@@ -23,6 +23,14 @@ def test_page_sample_is_fixed_and_grows():
     assert set(small[1]) < set(large[1])
 
 
+def test_office_pages_are_added_to_the_same_random_sample():
+    qs = [Question(f"/wiki/{i}#{'P39' if i % 4 == 0 else 'P54'}#0", "?", ("x",), f"/wiki/{i}", "P39" if i % 4 == 0 else "P54") for i in range(40)]
+    pages = {q.page_id: Page(q.page_id, (), "") for q in qs}
+    plain, more = sample_pages(qs, pages, 10)[0], sample_pages(qs, pages, 10, offices=3)[0]
+    added = [q for q in more if q not in plain]
+    assert len(more) == 13 and len(added) == 3 and {q.relation for q in added} == {"P39"}
+
+
 def test_interrupted_run_continues_where_it_stopped(tmp_path):
     asked = []
 

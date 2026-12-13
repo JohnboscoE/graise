@@ -4,14 +4,25 @@ GRAISE_HOME ?= $(HOME)/.graise
 export GRAISE_HOME
 export PYTHONPATH := src
 SPLIT ?= dev
-# Size of the fixed page sample; empty means the whole split.
-PAGES ?=
+# Size of the fixed page sample; `PAGES=` means the whole split.
+PAGES ?= 20
+# Pages about political offices added to the sample, because that is the case Graise is for.
+OFFICES ?= 10
+SAMPLE = --split $(SPLIT) $(if $(PAGES),--pages $(PAGES) --offices $(OFFICES))
+# A rerun gets its own folder, so that it can be compared with the published results/<split>.
+OUT ?= results/rerun/$(SPLIT)
+CONDITIONS ?= A,D,E
+# One question at a time, so that the measured times are not inflated by other questions.
+WORKERS ?= 1
+# FRESH=<any name> ignores the saved replies and asks the model again. Needs a key in .env and costs money.
+FRESH ?=
+export LLM_FRESH := $(FRESH)
 PY := $(GRAISE_HOME)/venv/bin/python
 VENV := $(GRAISE_HOME)/venv/.installed
 # The last file the download script fetches.
 TIMEQA := data/timeqa/dataset/annotated_test.json
 
-.PHONY: setup data check test embed ingest demo web db-start db-stop db-status
+.PHONY: setup data check test embed ingest eval report demo web db-start db-stop db-status
 
 setup: $(VENV) db-start check
 
@@ -43,16 +54,30 @@ test: $(VENV) $(TIMEQA)
 
 # Passage vectors for the vector RAG baseline. Resumable; about an hour per split on a laptop CPU.
 embed:
-	$(PY) -m graise.embed $(SPLIT) $(PAGES)
+	$(PY) -m graise.embed $(SAMPLE)
 
 # Extraction is cached per page, so running it again costs nothing.
 ingest:
-	$(PY) -m graise.ingest --split $(SPLIT) $(if $(PAGES),--pages $(PAGES))
+	$(PY) -m graise.ingest $(SAMPLE) --out $(OUT)
+
+# Every number again: retrieval, HydraDB queries and scores are computed now. The model's replies come from the
+# ones saved in results/, so no key is needed.
+eval: $(VENV) $(TIMEQA) db-start
+	rm -f $(OUT)/[A-E].jsonl
+	$(PY) -m graise.embed $(SAMPLE)
+	$(PY) -m graise.ingest $(SAMPLE) --out $(OUT)
+	$(PY) -m graise.run $(SAMPLE) --conditions $(CONDITIONS) --workers $(WORKERS) --out $(OUT)
+	$(PY) -m graise.report $(OUT)
+
+# Only the tables, from the published answers. No HydraDB and no key.
+report: $(VENV) $(TIMEQA)
+	$(PY) -m graise.report results/$(SPLIT)
 
 # No LLM key needed: the facts are in demo/people.json and HydraDB answers every check.
 demo: $(VENV) db-start
 	$(PY) -m graise.demo
 
-# Rebuild the demo site. Needs Node; the built site is committed, so `make demo` does not.
+# Rebuild the demo site with the published scores. Needs Node; the built site is committed, so `make demo` does not.
 web:
+	cp results/$(SPLIT)/site.json web/src/results.json
 	cd web && npm ci && npm run build

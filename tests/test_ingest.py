@@ -1,9 +1,12 @@
 import asyncio
+import json
+from dataclasses import asdict
 
 import pytest
 
+from graise import ingest
 from graise.ingest import extract
-from graise.llm import BudgetExceeded, Usage
+from graise.llm import BudgetExceeded, NoKey, Usage
 from graise.load import Page
 
 TEXT = "Gibson was MP from 1997 to 2001 ."
@@ -40,3 +43,19 @@ def test_hitting_the_spending_cap_stops_the_run_and_saves_nothing(tmp_path):
     with pytest.raises(BudgetExceeded):
         asyncio.run(extract(PAGE, Fake(BudgetExceeded("limit")), tmp_path))
     assert not list(tmp_path.iterdir())
+
+
+def test_a_published_page_needs_no_model(tmp_path, monkeypatch):
+    (tmp_path / "x").mkdir()
+    got = asyncio.run(extract(PAGE, Fake(), tmp_path / "x"))
+    row = {"page": PAGE.id, "facts": got.facts.model_dump(mode="json"), "usage": asdict(got.usage), "failed": []}
+    (tmp_path / "dev").mkdir()
+    (tmp_path / "dev" / "extracted.jsonl").write_text(
+        "\n".join(json.dumps(row | {"namespace": ns}) for ns in ("graph-1", "graph-2")) + "\n", encoding="utf-8"
+    )
+    monkeypatch.setattr(ingest, "RESULTS", tmp_path)
+    assert list(ingest.published("another-prompt")) == []
+    known = ingest.published("graph-1")
+    judge = Fake(NoKey("no key"))
+    assert asyncio.run(extract(PAGE, judge, tmp_path / "dev", known)).facts == got.facts
+    assert not judge.calls

@@ -35,6 +35,6 @@ def test_missing_prediction_is_an_error():
 def test_paired_comparison_and_interval():
     qs = [q(i, ["Chair"], f"/wiki/{i}") for i in range(10)]
     c = compare(qs, {x.id: "Chair" for x in qs}, {x.id: "Clerk" for x in qs})
-    assert c == {"em_diff": 1, "em_diff_ci": [1, 1], "better": 10, "worse": 0}
+    assert c == {"n": 10, "em_diff": 1, "em_diff_ci": [1, 1], "f1_diff": 1, "f1_diff_ci": [1, 1], "better": 10, "worse": 0}
     low, high = bootstrap_mean({"a": 0.0, "b": 1.0}, {"a": "x", "b": "y"})
     assert (low, high) == (0, 1)

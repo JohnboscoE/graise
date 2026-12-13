@@ -58,16 +58,22 @@ def load(split: str) -> tuple[list[Question], dict[str, Page]]:
 
 
 def sample_pages(
-    questions: list[Question], pages: dict[str, Page], n: int | None
+    questions: list[Question], pages: dict[str, Page], n: int | None, offices: int = 0
 ) -> tuple[list[Question], dict[str, Page]]:
     """The same n random pages every time, with all their questions. A larger sample contains the smaller ones.
 
+    offices adds that many random pages from the rest that are asked about political offices, the case Graise is for.
     Pages are sampled, not questions, because extraction is paid for by the page."""
     if n is None:
         return questions, pages
-    order = sorted(pages)
-    random.Random(SEED).shuffle(order)
-    chosen = set(order[:n])
+
+    def shuffled(ids) -> list[str]:
+        order = sorted(ids)
+        random.Random(SEED).shuffle(order)
+        return order
+
+    chosen = set(shuffled(pages)[:n])
+    chosen |= set(shuffled({q.page_id for q in questions if q.relation == "P39"} - chosen)[:offices])
     return [q for q in questions if q.page_id in chosen], {k: v for k, v in pages.items() if k in chosen}
 
 

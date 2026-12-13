@@ -4,7 +4,7 @@ from types import SimpleNamespace as NS
 import pytest
 from pydantic import BaseModel
 
-from graise.llm import LLM, BudgetExceeded, Ledger, Replies
+from graise.llm import LLM, BudgetExceeded, Ledger, NoKey, Replies
 
 
 class Out(BaseModel):
@@ -66,3 +66,15 @@ def test_a_saved_reply_is_not_paid_for_again_but_still_counted(tmp_path):
     assert asyncio.run(again.complete("s", "u")) == first
     assert len(sent) == 1 and not sent_again
     assert again.usage.cost == llm.usage.cost and again.ledger.spent == 0
+
+
+def test_published_replies_work_without_a_key_and_nothing_else_does(tmp_path):
+    published = tmp_path / "published.jsonl"
+    llm, _ = fake([("x", "stop")], replies=Replies(published))
+    paid = asyncio.run(llm.complete("s", "u"))
+    replies = Replies(tmp_path / "own.jsonl", [published, tmp_path / "missing.jsonl"])
+    judge = LLM("m", None, replies=replies)
+    assert asyncio.run(judge.complete("s", "u")) == paid
+    assert (len(replies.used), replies.new) == (1, 0)
+    with pytest.raises(NoKey, match="make report"):
+        asyncio.run(judge.complete("s", "another question"))

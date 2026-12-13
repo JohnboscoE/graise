@@ -15,9 +15,9 @@ from selfgraph.extraction import extractor as selfgraph_extractor
 from selfgraph.extraction.chunking import chunk_text
 from selfgraph.models import Extraction, ExtractionInstructions, ExtractionPrompts, ParsedDocument, PromptTemplate
 
-from .config import CACHE, RESULTS
+from .config import CACHE, FRESH, RESULTS
 from .graph import RELATIONS, SUBJECT, connect, set_columns, to_stints
-from .llm import LLM, BudgetExceeded, Usage
+from .llm import LLM, CannotCall, Usage, read_rows
 from .load import Page, load, sample_pages
 
 SYSTEM = f"""Extract every dated fact about the subject of an encyclopedia page from a passage of it.
@@ -50,7 +50,8 @@ TASKS = {kind: {"enabled": False} for kind in ("entities", "preferences", "decis
 
 def namespace(split: str, model: str) -> str:
     """A changed prompt or model gets its own graph, so old facts never mix with new ones."""
-    return f"graise-{split}-{re.sub(r'[^a-z0-9]+', '-', model.lower())}-{VERSION}"
+    fresh = f"-fresh-{FRESH}" if FRESH else ""
+    return f"graise-{split}-{re.sub(r'[^a-z0-9]+', '-', model.lower())}-{VERSION}{fresh}"
 
 
 @dataclass
@@ -69,16 +70,22 @@ class Client:
     async def generate(self, *, system, user, output):
         try:
             return await self.llm.generate(system=system, user=user, output=output)
-        except (BudgetExceeded, APIError) as exc:
+        except (CannotCall, APIError) as exc:
             self.fatal = exc
             raise
 
 
-async def extract(page: Page, llm: LLM, folder: Path) -> Extracted:
+def published(ns: str) -> dict[str, dict]:
+    """Extractions that come with the repository, by page. Only those made with this prompt and model."""
+    files = [] if FRESH else sorted(RESULTS.glob("*/extracted.jsonl"))
+    return {row["page"]: row for file in files for row in read_rows(file) if row["namespace"] == ns}
+
+
+async def extract(page: Page, llm: LLM, folder: Path, known: dict[str, dict] | None = None) -> Extracted:
     """Extract a page once. The result is kept on disk, because every call costs money."""
     path = folder / f"{hashlib.sha256(page.id.encode()).hexdigest()[:20]}.json"
-    if path.exists():
-        saved = json.loads(path.read_text(encoding="utf-8"))
+    saved = json.loads(path.read_text(encoding="utf-8")) if path.exists() else (known or {}).get(page.id)
+    if saved:
         return Extracted(Extraction.model_validate(saved["facts"]), Usage(**saved["usage"]), saved["failed"])
     client = Client(llm.fork())
     instructions = ExtractionInstructions(relations=f"Page: {page.name}\n\n{CATALOG}")
@@ -99,13 +106,14 @@ async def extract(page: Page, llm: LLM, folder: Path) -> Extracted:
     return Extracted(facts, client.llm.usage, failed)
 
 
-async def ingest(split: str, pages: dict[str, Page], llm: LLM) -> dict:
-    """Extract and store the pages. Returns what it took, for the report."""
+async def ingest(split: str, pages: dict[str, Page], llm: LLM) -> tuple[dict, list[dict]]:
+    """Extract and store the pages. Returns what it took, for the report, and the extractions, to publish."""
     ns = namespace(split, llm.model)
     folder = CACHE / f"extract-{ns}"
     folder.mkdir(parents=True, exist_ok=True)
     start = time.perf_counter()
-    results = await asyncio.gather(*(extract(page, llm, folder) for page in pages.values()))
+    known = published(ns)
+    results = await asyncio.gather(*(extract(page, llm, folder, known) for page in pages.values()))
     extract_seconds, start = time.perf_counter() - start, time.perf_counter()
     usage, count = Usage(), 0
     async with connect(ns) as graph:
@@ -115,7 +123,12 @@ async def ingest(split: str, pages: dict[str, Page], llm: LLM) -> dict:
             await set_columns(graph, ns, columns)
             usage.add(got.usage)
             count += len(columns)
-    return {
+    rows = [
+        {"namespace": ns, "page": page.id, "facts": got.facts.model_dump(mode="json"), "usage": asdict(got.usage)}
+        | {"failed": got.failed}
+        for page, got in zip(pages.values(), results)
+    ]
+    report = {
         "split": split,
         "model": llm.model,
         "namespace": ns,
@@ -126,19 +139,26 @@ async def ingest(split: str, pages: dict[str, Page], llm: LLM) -> dict:
         "extract_wall_seconds": round(extract_seconds, 1),  # near zero when every page was cached
         "write_seconds": round(time.perf_counter() - start, 1),
     }
+    return report, rows
 
 
 async def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--pages", type=int, help="size of the fixed page sample; all pages if left out")
+    parser.add_argument("--offices", type=int, default=0, help="pages about political offices to add to the sample")
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--out", type=Path, default=RESULTS)
     args = parser.parse_args()
-    _, pages = sample_pages(*load(args.split), args.pages)
-    report = await ingest(args.split, pages, LLM.from_env(args.workers))
+    _, pages = sample_pages(*load(args.split), args.pages, args.offices)
+    try:
+        report, rows = await ingest(args.split, pages, LLM.from_env(args.workers))
+    except CannotCall as exc:
+        raise SystemExit(str(exc))
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "ingest.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    with (args.out / "extracted.jsonl").open("w", encoding="utf-8", newline="\n") as f:
+        f.writelines(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
     print(json.dumps(report, indent=2))
 
 

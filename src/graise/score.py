@@ -47,6 +47,17 @@ def bootstrap_mean(values: dict[str, float], groups: dict[str, str]) -> tuple[fl
     return means[int(0.025 * DRAWS)], means[int(0.975 * DRAWS) - 1]
 
 
+def slices(questions: list[Question]) -> dict[str, list[Question]]:
+    parts = {
+        "all": questions,
+        "pep": [q for q in questions if q.relation == "P39"],
+        "other": [q for q in questions if q.relation != "P39"],
+        "answerable": [q for q in questions if q.answerable],
+        "unanswerable": [q for q in questions if not q.answerable],
+    }
+    return {name: items for name, items in parts.items() if items}
+
+
 def summarize(questions: list[Question], predictions: dict[str, str]) -> dict:
     """Metrics for one condition. Every question must have a prediction."""
     missing = [q.id for q in questions if q.id not in predictions]
@@ -69,23 +80,21 @@ def summarize(questions: list[Question], predictions: dict[str, str]) -> dict:
             "abstain_recall": right / len(unanswerable) if unanswerable else None,
         }
 
-    slices = {
-        "all": questions,
-        "pep": [q for q in questions if q.relation == "P39"],
-        "other": [q for q in questions if q.relation != "P39"],
-        "answerable": [q for q in questions if q.answerable],
-        "unanswerable": [q for q in questions if not q.answerable],
-    }
-    return {name: block(items) for name, items in slices.items() if items}
+    return {name: block(items) for name, items in slices(questions).items()}
 
 
 def compare(questions: list[Question], ours: dict[str, str], baseline: dict[str, str]) -> dict:
-    """Paired exact-match difference on the same questions."""
-    diff = {q.id: score_one(q, ours[q.id])[0] - score_one(q, baseline[q.id])[0] for q in questions}
-    low, high = bootstrap_mean(diff, {q.id: q.page_id for q in questions})
+    """Paired differences on the same questions."""
+    pages = {q.id: q.page_id for q in questions}
+    pairs = {q.id: (score_one(q, ours[q.id]), score_one(q, baseline[q.id])) for q in questions}
+    em = {key: a[0] - b[0] for key, (a, b) in pairs.items()}
+    f1 = {key: a[1] - b[1] for key, (a, b) in pairs.items()}
     return {
-        "em_diff": sum(diff.values()) / len(diff),
-        "em_diff_ci": [low, high],
-        "better": sum(d > 0 for d in diff.values()),
-        "worse": sum(d < 0 for d in diff.values()),
+        "n": len(questions),
+        "em_diff": sum(em.values()) / len(em),
+        "em_diff_ci": list(bootstrap_mean(em, pages)),
+        "f1_diff": sum(f1.values()) / len(f1),
+        "f1_diff_ci": list(bootstrap_mean(f1, pages)),
+        "better": sum(d > 0 for d in em.values()),
+        "worse": sum(d < 0 for d in em.values()),
     }

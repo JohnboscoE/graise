@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import time
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 from typing import TypeVar
@@ -13,14 +14,22 @@ from typing import TypeVar
 from openai import APIConnectionError, APIStatusError, AsyncOpenAI, RateLimitError
 from pydantic import BaseModel, ValidationError
 
-from .config import CACHE, HOME, load_env
+from .config import FRESH, HOME, REPLIES, RESULTS, load_env
 
-DEFAULT_MODEL = "qwen/qwen4-35b-a3b"
+DEFAULT_MODEL = "qwen3.8-max"  # the model of the published results
 LEDGER = HOME / "spend.tsv"
 T = TypeVar("T", bound=BaseModel)
 
 
-class BudgetExceeded(RuntimeError):
+class CannotCall(RuntimeError):
+    """The model cannot be asked, and trying again will not help."""
+
+
+class NoKey(CannotCall):
+    """A reply is needed that is not among the saved ones, and there is no API key."""
+
+
+class BudgetExceeded(CannotCall):
     """The next call could take total spending past LLM_BUDGET."""
 
 
@@ -57,12 +66,15 @@ class Usage:
 
 
 class Replies:
-    """Replies already paid for, with what they used. Temperature is 0, so asking again only costs money."""
+    """Replies already paid for, with what they used. Temperature is 0, so asking again only costs money.
 
-    def __init__(self, path: Path) -> None:
+    The published files come with the repository, so that `make eval` runs without a key."""
+
+    def __init__(self, path: Path, published: Iterable[Path] = ()) -> None:
         self.path = path
-        lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
-        self.known = {row["key"]: row for row in map(json.loads, lines)}
+        self.known = {row["key"]: row for file in (*published, path) if file.exists() for row in read_rows(file)}
+        self.used: dict[str, dict] = {}  # what this run needed, to publish with its results
+        self.new = 0  # how many of them were asked for now
 
     @staticmethod
     def key(*parts) -> str:
@@ -70,13 +82,21 @@ class Replies:
 
     def get(self, key: str) -> tuple[str, Usage] | None:
         row = self.known.get(key)
-        return (row["text"], Usage(**row["usage"])) if row else None
+        if row is None:
+            return None
+        self.used[key] = row
+        return row["text"], Usage(**row["usage"])
 
     def put(self, key: str, text: str, usage: Usage) -> None:
-        self.known[key] = row = {"key": key, "text": text, "usage": asdict(usage)}
+        self.known[key] = self.used[key] = row = {"key": key, "text": text, "usage": asdict(usage)}
+        self.new += 1
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def read_rows(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
 
 @dataclass
@@ -86,7 +106,7 @@ class LLM:
     A saved reply counts with the tokens, cost and time of the original call, so reports do not change on a rerun."""
 
     model: str
-    client: AsyncOpenAI
+    client: AsyncOpenAI | None  # None without an API key: only saved replies can be used
     prices: tuple[float, float] | None = None  # USD per million tokens in, out; used when the provider bills no cost
     concurrency: int = 8
     ledger: Ledger | None = None
@@ -100,17 +120,15 @@ class LLM:
     def from_env(cls, concurrency: int = 8) -> "LLM":
         load_env()
         key = os.environ.get("LLM_API_KEY")
-        if not key:
-            raise SystemExit("LLM_API_KEY is not set: copy .env.example to .env and fill it in")
         base = os.environ.get("LLM_BASE_URL") or "https://openrouter.ai/api/v1"
         prices = os.environ.get("LLM_PRICES")  # "in,out", needed only if the endpoint reports no cost
         return cls(
             model=os.environ.get("LLM_MODEL") or DEFAULT_MODEL,
-            client=AsyncOpenAI(api_key=key, base_url=base, max_retries=0, timeout=120),
+            client=AsyncOpenAI(api_key=key, base_url=base, max_retries=0, timeout=120) if key else None,
             prices=tuple(float(p) for p in prices.split(",")) if prices else None,
             concurrency=concurrency,
             ledger=Ledger(LEDGER, float(os.environ["LLM_BUDGET"]) if os.environ.get("LLM_BUDGET") else None),
-            replies=Replies(CACHE / "replies.jsonl"),
+            replies=Replies(REPLIES, [] if FRESH else sorted(RESULTS.glob("*/replies.jsonl"))),
         )
 
     def fork(self) -> "LLM":
@@ -144,6 +162,11 @@ class LLM:
         if self.replies and (saved := self.replies.get(key)):
             self.usage.add(saved[1])
             return saved
+        if self.client is None:
+            raise NoKey(
+                f"This run needs a reply from {self.model} that is not saved. Put LLM_API_KEY, LLM_BASE_URL and "
+                "LLM_MODEL in .env to ask for it, or use `make report` to rebuild the tables from the recorded answers."
+            )
         for attempt in range(6):
             async with self._slots:
                 if self.ledger:
