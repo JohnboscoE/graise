@@ -1,0 +1,19 @@
+[project]
+name = "graise"
+version = "0.1.0"
+description = "Ask who held a job on a given date: dated facts in HydraDB, checked by interval."
+requires-python = ">=3.11"
+dependencies = [
+  "selfgraph==0.3.0",
+  "neo4j>=5.14",
+  "openai>=1.60",
+  "fastembed>=0.5",
+  "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
