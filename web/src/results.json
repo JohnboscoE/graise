@@ -1,0 +1,12 @@
+{
+  "label": "Practice questions. The final test has not been run yet.",
+  "questions": 124,
+  "pages": 30,
+  "rows": [
+    { "name": "Exact match", "rag": "38.7%", "graise": "41.1%" },
+    { "name": "Partial match (F1)", "rag": "45.3%", "graise": "53.5%" },
+    { "name": "Partial match, questions with an answer", "rag": "43.6%", "graise": "57.8%" },
+    { "name": "Exact match, public offices", "rag": "41.9%", "graise": "35.5%" },
+    { "name": "Exact match, questions without an answer", "rag": "55.6%", "graise": "27.8%" }
+  ]
+}

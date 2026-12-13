@@ -8,7 +8,7 @@ SPLIT ?= dev
 PAGES ?=
 PY := $(GRAISE_HOME)/venv/bin/python
 
-.PHONY: setup data check test embed ingest db-start db-stop db-status
+.PHONY: setup data check test embed ingest demo web db-start db-stop db-status
 
 setup: $(GRAISE_HOME)/venv/.installed db-start check
 
@@ -42,3 +42,11 @@ embed:
 # Extraction is cached per page, so running it again costs nothing.
 ingest:
 	$(PY) -m graise.ingest --split $(SPLIT) $(if $(PAGES),--pages $(PAGES))
+
+# No LLM key needed: the facts are in demo/people.json and HydraDB answers every check.
+demo: db-start
+	$(PY) -m graise.demo
+
+# Rebuild the demo site. Needs Node; the built site is committed, so `make demo` does not.
+web:
+	cd web && npm ci && npm run build

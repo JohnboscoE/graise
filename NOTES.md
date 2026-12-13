@@ -145,3 +145,13 @@ v5 against A, paired, 95% range over pages:
   owned Rocketdyne from 1955 to 1967, the question asks about early 1966 and the gold answer is empty.
   Scores are left as the official scorer gives them.
 - Spent so far: $1.87 of $4.
+
+### Demo site (`make demo`, http://localhost:8000)
+
+- Needs HydraDB and no LLM key. Facts for eight people are in `demo/people.json`, taken from the pilot extraction.
+- Each check is one HydraDB query for posts that overlap the 12 months up to the date (20 to 71 ms in a first try).
+- Verdicts follow the source's precision: "left in 2008" gives "possibly" for a day in 2008, never "yes".
+- The comparison shows recorded pilot answers, including the ones Graise gets wrong.
+- The people were picked for clear dates, and the site says so. The scores on it are typed into `web/src/results.json`
+  from the dev run; replace them after the test run.
+- The date is written out (12 April 2007) because a browser date box shows 04/12/2007, which depends on the country.
