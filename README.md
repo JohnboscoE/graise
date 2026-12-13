@@ -85,7 +85,7 @@ published ones. The model's replies, with their cost and time, are read from the
 
 ```bash
 make report                  # only the tables, from the recorded answers
-make eval FRESH=try1         # ask the model everything again: needs LLM_ settings in .env, about $0.90 at the public price
+make eval FRESH=try1         # ask the model everything again: needs LLM_ settings in .env, about $1 at the public price
 ```
 
 ## Go-to-market
