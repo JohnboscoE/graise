@@ -1,0 +1,67 @@
+import asyncio
+
+import pytest
+
+from graise.dates import MAX, MIN, interval
+from graise.graph import source_sentence, to_stints
+from graise.load import Page
+
+TEXT = "Gibson was MP from 1997 to 2001 . He was again MP from 2005 to 2009 . He liked tea ."
+PAGE = Page("/wiki/Ian_Gibson_(politician)", (("", TEXT),), TEXT)
+
+
+def test_partial_dates_cover_their_whole_period():
+    assert interval("1997-05", "2009") == (19970501, 20091231)
+    assert interval("2004-02", "2004-02") == (20040201, 20040229)
+    assert interval("1997", "..") == (19970101, MAX)
+    assert interval("..", "2001-06-07") == (MIN, 20010607)
+
+
+@pytest.mark.parametrize("period", [("..", ".."), ("2009", "1997"), ("soon", "later"), ("1997-13", "..")])
+def test_periods_without_usable_dates_are_rejected(period):
+    assert interval(*period) is None
+
+
+def extract(relations):
+    """Run SelfGraph's own extractor on a canned model reply."""
+    from selfgraph import LLMExtractor
+    from selfgraph.models import ParsedDocument
+
+    class Canned:
+        async def generate(self, *, system, user, output):
+            return output.model_validate({"relations": relations})
+
+    off = {k: {"enabled": False} for k in ("entities", "preferences", "decisions")}
+    extractor = LLMExtractor(Canned(), llm_tasks=off, source_id=PAGE.id)
+    return asyncio.run(extractor.extract(ParsedDocument(text=TEXT, media_type="text/plain", metadata={})))
+
+
+def rel(to, periods, kind="HELD_POSITION", subject="SUBJECT"):
+    return {"from_entity": subject, "type": kind, "to_entity": to, "properties": periods}
+
+
+def test_two_spells_in_one_role_survive_selfgraphs_merge():
+    out, columns = to_stints(extract([rel("MP", {"1997/2001": "MP"}), rel("MP", {"2005/2009": "MP"})]), PAGE)
+    assert [(c["low"], c["high"]) for c in columns] == [(19970101, 20011231), (20050101, 20091231)]
+    assert len({r.id for r in out.relations}) == 2
+    assert columns[1]["source"] == "He was again MP from 2005 to 2009 ."
+    assert all(r.evidence for r in out.relations)
+
+
+def test_long_wording_is_kept_in_full():
+    long = "Member of Parliament ( MP ) for Norwich North"
+    _, columns = to_stints(extract([rel("MP for Norwich North", {"1997/..": long})]), PAGE)
+    assert columns[0]["value"] == long
+
+
+def test_subject_gets_the_page_name_and_others_are_ignored():
+    out, columns = to_stints(
+        extract([rel("MP", {"1997/2001": "MP"}), rel("Tea", {"1997/2001": "tea"}, subject="Bob"), rel("X", {"../..": "X"})]),
+        PAGE,
+    )
+    assert len(columns) == 1
+    assert {(e.type, e.name) for e in out.entities} == {("Person", "Ian Gibson (politician)"), ("Position", "MP")}
+
+
+def test_source_sentence_is_empty_when_the_wording_is_not_in_the_text():
+    assert source_sentence(TEXT, "Chair", "1997", "2001") == ""

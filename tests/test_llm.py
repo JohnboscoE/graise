@@ -4,7 +4,7 @@ from types import SimpleNamespace as NS
 import pytest
 from pydantic import BaseModel
 
-from graise.llm import LLM
+from graise.llm import LLM, BudgetExceeded, Ledger
 
 
 class Out(BaseModel):
@@ -45,3 +45,14 @@ def test_unknown_cost_is_an_error_not_zero():
     llm, _ = fake([("x", "stop")], prices=None)
     with pytest.raises(RuntimeError, match="LLM_PRICES"):
         asyncio.run(llm.complete("s", "u"))
+
+
+def test_spending_cap_holds_across_runs(tmp_path):
+    path = tmp_path / "spend.tsv"
+    llm, sent = fake([("x", "stop")] * 5, ledger=Ledger(path, 0.002))
+    asyncio.run(llm.complete("s", "u"))
+    asyncio.run(llm.complete("s", "u"))
+    again, sent_again = fake([("x", "stop")], ledger=Ledger(path, 0.002))
+    with pytest.raises(BudgetExceeded):
+        asyncio.run(again.complete("s", "u"))
+    assert len(sent) == 2 and not sent_again

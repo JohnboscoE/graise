@@ -2,19 +2,43 @@
 model, settings and accounting are the same everywhere."""
 
 import asyncio
-import json
 import os
 import time
 from dataclasses import asdict, dataclass, field
+from pathlib import Path
 from typing import TypeVar
 
 from openai import APIConnectionError, APIStatusError, AsyncOpenAI, RateLimitError
 from pydantic import BaseModel, ValidationError
 
-from .config import load_env
+from .config import HOME, load_env
 
 DEFAULT_MODEL = "qwen/qwen4-35b-a3b"
+LEDGER = HOME / "spend.tsv"
 T = TypeVar("T", bound=BaseModel)
+
+
+class BudgetExceeded(RuntimeError):
+    """The next call could take total spending past LLM_BUDGET."""
+
+
+class Ledger:
+    """Every call's cost, kept across runs, so that a spending cap covers the whole project."""
+
+    def __init__(self, path: Path, limit: float | None) -> None:
+        self.path, self.limit = path, limit
+        lines = path.read_text().splitlines() if path.exists() else []
+        self.spent = sum(float(line.split("\t")[-1]) for line in lines)
+
+    def check(self) -> None:
+        if self.limit is not None and self.spent >= self.limit:
+            raise BudgetExceeded(f"spent ${self.spent:.2f} of the ${self.limit:.2f} limit (LLM_BUDGET)")
+
+    def add(self, model: str, usage: "Usage") -> None:
+        self.spent += usage.cost
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self.path.open("a") as f:
+            f.write(f"{time.time():.0f}\t{model}\t{usage.tokens_in}\t{usage.tokens_out}\t{usage.cost:.8f}\n")
 
 
 @dataclass
@@ -38,6 +62,7 @@ class LLM:
     client: AsyncOpenAI
     prices: tuple[float, float] | None = None  # USD per million tokens in, out; used when the provider bills no cost
     concurrency: int = 8
+    ledger: Ledger | None = None
     usage: Usage = field(default_factory=Usage)
 
     def __post_init__(self) -> None:
@@ -56,6 +81,7 @@ class LLM:
             client=AsyncOpenAI(api_key=key, base_url=base, max_retries=0, timeout=120),
             prices=tuple(float(p) for p in prices.split(",")) if prices else None,
             concurrency=concurrency,
+            ledger=Ledger(LEDGER, float(os.environ["LLM_BUDGET"]) if os.environ.get("LLM_BUDGET") else None),
         )
 
     def _reasoning_off(self) -> dict:
@@ -81,6 +107,8 @@ class LLM:
             }
         for attempt in range(6):
             async with self._slots:
+                if self.ledger:
+                    self.ledger.check()
                 start = time.perf_counter()
                 try:
                     reply = await self.client.chat.completions.create(
@@ -106,6 +134,8 @@ class LLM:
             await asyncio.sleep(min(2**attempt, 30))
         used = Usage(1, reply.usage.prompt_tokens, reply.usage.completion_tokens, self._cost(reply.usage), seconds)
         self.usage.add(used)
+        if self.ledger:
+            self.ledger.add(self.model, used)
         if reply.choices[0].finish_reason == "length":
             raise ValueError(f"reply cut off at {max_tokens} tokens")
         return reply.choices[0].message.content or "", used
@@ -113,7 +143,6 @@ class LLM:
     async def parse(self, system: str, user: str, output: type[T], max_tokens: int = 8192) -> tuple[T, Usage]:
         """Get a reply that validates as the given type, asking once more if it does not."""
         schema = output.model_json_schema()
-        system = f"{system}\n\nReply with one JSON object matching this schema:\n{json.dumps(schema)}"
         total, prompt = Usage(), user
         for attempt in range(2):
             text, used = await self.complete(system, prompt, schema, max_tokens)
