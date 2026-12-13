@@ -4,8 +4,8 @@ import json
 import pytest
 
 from graise.answer import Answer, clean
-from graise.load import Question
-from graise.run import run, sample
+from graise.load import Page, Question, sample_pages
+from graise.run import run
 
 QS = [Question(f"/wiki/{i}#P39#0", "?", ("Chair",), f"/wiki/{i}", "P39") for i in range(20)]
 
@@ -15,9 +15,12 @@ def test_none_means_abstain():
     assert clean("Nonesuch Press") == "Nonesuch Press"
 
 
-def test_sample_is_fixed():
-    assert sample(QS, 5) == sample(QS, 5)
-    assert len(sample(QS, 5)) == 5
+def test_page_sample_is_fixed_and_grows():
+    pages = {q.page_id: Page(q.page_id, (), "") for q in QS}
+    small, large = sample_pages(QS, pages, 5), sample_pages(QS, pages, 9)
+    assert small == sample_pages(QS, pages, 5)
+    assert len(small[0]) == len(small[1]) == 5
+    assert set(small[1]) < set(large[1])
 
 
 def test_interrupted_run_continues_where_it_stopped(tmp_path):

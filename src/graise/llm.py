@@ -4,7 +4,7 @@ model, settings and accounting are the same everywhere."""
 import asyncio
 import os
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 from typing import TypeVar
 
@@ -83,6 +83,12 @@ class LLM:
             concurrency=concurrency,
             ledger=Ledger(LEDGER, float(os.environ["LLM_BUDGET"]) if os.environ.get("LLM_BUDGET") else None),
         )
+
+    def fork(self) -> "LLM":
+        """The same client, rate limit and spending cap with its own usage count."""
+        twin = replace(self, usage=Usage())
+        twin._slots = self._slots
+        return twin
 
     def _reasoning_off(self) -> dict:
         if "openrouter" in str(self.client.base_url):

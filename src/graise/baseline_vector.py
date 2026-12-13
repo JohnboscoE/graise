@@ -1,4 +1,4 @@
-"""Condition A: vector RAG over every passage of the split."""
+"""Condition A: vector RAG over every passage of the pages in the run."""
 
 import time
 

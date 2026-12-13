@@ -3,23 +3,15 @@
 import argparse
 import asyncio
 import json
-import random
+from contextlib import AsyncExitStack
 from dataclasses import asdict
 from pathlib import Path
 
 from .answer import Answer
 from .config import RESULTS
 from .llm import LLM
-from .load import Question, load
-from .score import SEED, score_one, summarize
-
-
-def sample(questions: list[Question], n: int | None) -> list[Question]:
-    """The same n questions every time; all of them when n is None."""
-    if n is None:
-        return questions
-    chosen = set(random.Random(SEED).sample([q.id for q in questions], n))
-    return [q for q in questions if q.id in chosen]
+from .load import Question, load, sample_pages
+from .score import score_one, summarize
 
 
 def record(question: Question, result: Answer, model: str) -> dict:
@@ -71,17 +63,21 @@ async def run(condition, questions: list[Question], model: str, out: Path, worke
 
 
 async def main() -> None:
+    async with AsyncExitStack() as stack:
+        await _main(stack)
+
+
+async def _main(stack: AsyncExitStack) -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
-    parser.add_argument("--sample", type=int)
+    parser.add_argument("--pages", type=int, help="size of the fixed page sample; all pages if left out")
     parser.add_argument("--conditions", default="A,B")
     parser.add_argument("--k", type=int, default=5)
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--out", type=Path, default=RESULTS)
     args = parser.parse_args()
 
-    questions, pages = load(args.split)
-    questions = sample(questions, args.sample)
+    questions, pages = sample_pages(*load(args.split), args.pages)
     for name in args.conditions.split(","):
         llm = LLM.from_env(args.workers)
         if name == "A":
@@ -92,11 +88,19 @@ async def main() -> None:
             from .whole_page import WholePage
 
             condition = WholePage(pages, llm)
+        elif name in ("D", "E"):
+            from .graph import connect
+            from .ingest import namespace
+            from .query import Graise
+
+            ns = namespace(args.split, llm.model)
+            graph = await stack.enter_async_context(connect(ns))
+            condition = Graise(graph, ns, llm, dated=name == "D")
         else:
             raise SystemExit(f"unknown condition {name}")
         predictions = await run(condition, questions, llm.model, args.out / f"{name}.jsonl", args.workers)
         s = summarize(questions, predictions)["all"]
-        print(f"{name}: EM {s['em']:.1%} [{s['em_ci'][0]:.1%}, {s['em_ci'][1]:.1%}]  F1 {s['f1']:.1%}  n={s['n']}")
+        print(f"{name}: EM {s['em']:.1%} [{s['em_ci'][0]:.1%}, {s['em_ci'][1]:.1%}]  F1 {s['f1']:.1%}  n={s['n']}  cost ${llm.usage.cost:.3f}")
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 
 from selfgraph import HydraDBStore, SelfGraph
 from selfgraph.ids import entity_id
-from selfgraph.models import EntityInput, Extraction, RelationInput
+from selfgraph.models import EntityInput, EvidenceInput, Extraction, RelationInput
 
 # HydraDB finds a node by its integer id in constant time. Matching on SelfGraph's own
 # id (`sid`) took 2.2 s on 3,200 relations, so we compute the integer the way the store does.
@@ -55,10 +55,6 @@ class Fact:
     page: str
 
 
-def namespace(split: str, model: str) -> str:
-    return f"graise-{split}-{re.sub(r'[^a-z0-9]+', '-', model.lower())}"
-
-
 @asynccontextmanager
 async def connect(ns: str) -> AsyncIterator[SelfGraph]:
     load_env()
@@ -70,10 +66,15 @@ async def connect(ns: str) -> AsyncIterator[SelfGraph]:
         yield graph
 
 
+def _letters(text: str) -> str:
+    """Text without spacing and punctuation, which the model does not always copy exactly."""
+    return re.sub(r"\W+", "", text).lower()
+
+
 def source_sentence(text: str, value: str, start: str, end: str) -> str:
     """The sentence that supports a fact: it names the value and, if one does, also a year of the period."""
     sentences = re.split(r"(?<=[.!?]) +", text)
-    named = [s for s in sentences if value in s]
+    named = [s for s in sentences if _letters(value) in _letters(s)]
     years = {d[:4] for d in (start, end) if d[:4].isdigit()}
     return max(named, key=lambda s: sum(y in s for y in years), default="").strip()
 
@@ -99,7 +100,12 @@ def to_stints(extracted: Extraction, page: Page) -> tuple[Extraction, list[dict]
                 found.append((relation, kind, names[relation.to_entity], start, end, dates, wording.strip()))
 
     person = any(kind in PERSON_ONLY for _, kind, *_ in found)
-    subject = EntityInput(type="Person" if person else "Entity", name=page.name, properties={"page": page.id})
+    subject = EntityInput(
+        type="Person" if person else "Subject",
+        name=page.name,
+        aliases=[re.sub(r" \(.*\)$", "", page.name)],  # questions say "Ian Gibson", not "Ian Gibson (politician)"
+        properties={"page": page.id},
+    )
     subject_id = entity_id(subject.type, subject.name)
     entities, relations, columns = {subject_id: subject}, {}, []
     for relation, kind, name, start, end, (low, high), wording in found:
@@ -118,7 +124,7 @@ def to_stints(extracted: Extraction, page: Page) -> tuple[Extraction, list[dict]
             to_entity=target_id,
             properties={"start": start, "end": end, "value": wording, "source_text": source},
             event_time=datetime(low // 10000, low // 100 % 100, low % 100, tzinfo=timezone.utc) if low else None,
-            evidence=relation.evidence,
+            evidence=[EvidenceInput(source_id=page.id, quote=source or None)],
         )
         columns.append(
             {"subject": subject_id, "sid": rid, "low": low, "high": high, "start": start, "end": end}

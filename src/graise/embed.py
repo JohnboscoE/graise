@@ -7,7 +7,7 @@ import time
 import numpy as np
 
 from .config import CACHE, EMBED_MODEL, HOME
-from .load import Passage, load, passages
+from .load import Passage, load, passages, sample_pages
 
 PART = 512
 
@@ -55,5 +55,6 @@ def vectors(split: str, items: list[Passage]) -> np.ndarray:
 
 
 if __name__ == "__main__":
-    split = sys.argv[1]
-    print(f"{split}: ready, shape {vectors(split, passages(load(split)[1])).shape}")
+    split, count = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else None
+    _, chosen = sample_pages(*load(split), count)
+    print(f"{split}: ready, shape {vectors(split, passages(chosen)).shape}")

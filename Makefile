@@ -4,9 +4,11 @@ GRAISE_HOME ?= $(HOME)/.graise
 export GRAISE_HOME
 export PYTHONPATH := src
 SPLIT ?= dev
+# Size of the fixed page sample; empty means the whole split.
+PAGES ?=
 PY := $(GRAISE_HOME)/venv/bin/python
 
-.PHONY: setup data check test embed db-start db-stop db-status
+.PHONY: setup data check test embed ingest db-start db-stop db-status
 
 setup: $(GRAISE_HOME)/venv/.installed db-start check
 
@@ -35,4 +37,8 @@ test:
 
 # Passage vectors for the vector RAG baseline. Resumable; about an hour per split on a laptop CPU.
 embed:
-	$(PY) -m graise.embed $(SPLIT)
+	$(PY) -m graise.embed $(SPLIT) $(PAGES)
+
+# Extraction is cached per page, so running it again costs nothing.
+ingest:
+	$(PY) -m graise.ingest --split $(SPLIT) $(if $(PAGES),--pages $(PAGES))
