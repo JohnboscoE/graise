@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Compare } from "@/components/compare";
 import { DayField } from "@/components/day-field";
 import { Evidence } from "@/components/evidence";
+import { Explainer } from "@/components/explainer";
 import { Guilloche } from "@/components/guilloche";
 import { Timeline } from "@/components/timeline";
 import { Button } from "@/components/ui/button";
@@ -22,7 +23,8 @@ const field =
 export function App() {
   const [people, setPeople] = useState<Person[]>([]);
   const [person, setPerson] = useState(EXAMPLES[0].person);
-  const [date, setDate] = useState(EXAMPLES[0].date);
+  // the same question as the explainer, so "Try Graise" carries on from it
+  const [date, setDate] = useState("2001-05-01");
   const [asked, setAsked] = useState(false);
   const [check, setCheck] = useState<Check | null>(null);
   const [failed, setFailed] = useState(false);
@@ -65,31 +67,58 @@ export function App() {
   return (
     <>
       <header className="fixed inset-x-0 top-4 z-20 mx-auto flex w-[min(92vw,42rem)] items-center justify-between rounded-3xl bg-white/85 py-2 pr-2 pl-5 shadow-[0_16px_40px_-24px_var(--color-ink)] ring-1 ring-ink/10 backdrop-blur-md">
-        <a href="#ask" className="rounded-xl text-xl font-bold tracking-tight">
+        <a href="#top" className="rounded-xl text-xl font-bold tracking-tight">
           Graise
         </a>
         <nav className="flex gap-1">
-          <a href="#ask" className="rounded-2xl px-4 py-2.5 font-medium hover:bg-ink/[0.06]">
-            Check a date
-          </a>
-          <a href="#results" className="rounded-2xl px-4 py-2.5 font-medium hover:bg-ink/[0.06]">
+          <a href="#results" className="flex min-h-11 items-center rounded-2xl px-4 font-medium hover:bg-ink/[0.06]">
             Results
           </a>
+          <Button asChild size="sm">
+            <a href="#ask">Try Graise</a>
+          </Button>
         </nav>
       </header>
 
       <main>
-        <section id="ask" className="relative flex min-h-[92svh] items-center overflow-hidden pt-28 pb-16">
+        <section id="top" className="relative flex min-h-[92svh] items-center overflow-hidden pt-28 pb-16">
           <Guilloche />
+          <div className="relative mx-auto grid w-full max-w-6xl items-center gap-x-14 gap-y-12 px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)]">
+            <div>
+              <h1 className="text-[clamp(2.6rem,5.4vw,4.3rem)] leading-[1.04] font-semibold tracking-[-0.035em]">
+                Did they hold office on that day?
+              </h1>
+              <p className="mt-6 max-w-[46ch] text-xl leading-relaxed text-ink/85">
+                Graise turns what is written about a person into posts with dates, then checks them against the day you ask
+                about. It is for teams that screen people in public office.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Button asChild>
+                  <a href="#ask">Try Graise</a>
+                </Button>
+                <Button asChild variant="quiet">
+                  <a href="#results">See the results</a>
+                </Button>
+              </div>
+            </div>
+            <Explainer />
+          </div>
+        </section>
+
+        <section id="ask" className="mx-auto w-full max-w-5xl -scroll-mt-10 px-5 pt-20 pb-12">
+          <h2 className="text-3xl font-semibold tracking-tight">Try Graise</h2>
+          <p className="mt-3 max-w-[60ch] text-xl leading-relaxed text-ink/85">
+            Pick one of eight people and any day. You see the dates and the sentence they come from.
+          </p>
           <form
-            className="relative mx-auto w-full max-w-5xl px-5"
+            className="mt-10"
             onSubmit={(e) => {
               e.preventDefault();
               if (shown) answer.current?.scrollIntoView();
               setAsked(true);
             }}
           >
-            <h1 className="flex flex-wrap items-center gap-x-4 gap-y-4 text-[clamp(2.2rem,6.2vw,4.6rem)] leading-tight font-semibold tracking-[-0.035em]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-4 text-[clamp(2.1rem,5.4vw,3.9rem)] leading-tight font-semibold tracking-[-0.035em] [font-stretch:112%]">
               <span>Did</span>
               <select
                 aria-label="Person"
@@ -109,11 +138,7 @@ export function App() {
                 <DayField className={field} date={date} onDate={setDate} />
                 <span>?</span>
               </span>
-            </h1>
-            <p className="mt-10 max-w-[52ch] text-xl leading-relaxed text-ink/85">
-              Graise stores each post with its dates and checks them against the day you ask about. You see the dates and
-              the sentence they come from.
-            </p>
+            </div>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button type="submit" disabled={!people.length}>
                 Check the date
