@@ -21,7 +21,7 @@ export type Question = {
 
 export type Person = { id: string; name: string; url: string; roles: Role[]; questions: Question[] };
 
-export type Check = { verdict: Status | "none"; roles: (Role & { status: Status })[]; ms: number };
+export type Check = { verdict: Status | "none"; roles: (Role & { status: Status })[]; ms: number | null };
 
 async function get<T>(path: string, signal?: AbortSignal): Promise<T> {
   const reply = await fetch(path, { signal });

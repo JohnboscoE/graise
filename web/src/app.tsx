@@ -138,7 +138,7 @@ export function App() {
             </div>
             {failed && (
               <p role="alert" className="mt-6 max-w-[60ch] rounded-2xl bg-white px-5 py-4 ring-1 ring-recent/40">
-                The demo server is not answering. Start it with <strong>make demo</strong>, then reload this page.
+                The server is not answering. If you run this yourself, start it with <strong>make demo</strong>. Then reload this page.
               </p>
             )}
           </form>
@@ -153,7 +153,11 @@ export function App() {
               <Timeline person={who} date={date} check={check} onDate={setDate} />
             </div>
             <Evidence person={who} check={check} />
-            <p className="mt-8 text-ink/70">HydraDB checked the dates in {check.ms} ms. No language model was used.</p>
+            <p className="mt-8 max-w-[68ch] text-ink/70">
+              {check.ms === null
+                ? "This online copy checks facts saved from HydraDB. Run the project with make demo and HydraDB does each check live. No language model is used either way."
+                : `HydraDB checked the dates in ${check.ms} ms. No language model was used.`}
+            </p>
             <Compare person={who} />
           </section>
         )}

@@ -172,4 +172,9 @@ The December page on Luma has no submission or judging details, so all of this i
 Tried as a judge, from a fresh clone with its own GRAISE_HOME: `make demo` failed (nothing installed the venv) and
 `make test` failed (no TimeQA data). Both now fetch what they need. Install took 108 s.
 HYDRADB_URL and HYDRADB_TOKEN stay empty unless the judge uses a HydraDB they already run; then both are needed.
-Still to do from the fresh clone: start HydraDB and the demo (skipped, the laptop was short of memory).
+Then `make demo` ran from the fresh clone: ready in 31 s with packages installed and HydraDB still to download, and four known
+answers came back right. Two earlier tries failed and led to fixes: another HydraDB on the same port (now a clear
+message) and a dropped network (the download now retries).
+
+Online copy: Vercel cannot keep a HydraDB node running, so `api/` answers from `demo/hosted.json`, the facts as HydraDB
+returned them, through the same verdict code. The site says so.

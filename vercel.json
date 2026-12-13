@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "web/dist",
+  "functions": { "api/*.py": { "includeFiles": "{src/graise/**,demo/hosted.json}" } }
+}

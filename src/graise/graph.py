@@ -5,7 +5,6 @@ import os
 import re
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from dataclasses import dataclass
 from datetime import datetime, timezone
 
 from selfgraph import HydraDBStore, SelfGraph
@@ -17,7 +16,7 @@ from selfgraph.models import EntityInput, EvidenceInput, Extraction, RelationInp
 from selfgraph.stores.hydradb import _sk as internal_id
 
 from .config import HOME, load_env
-from .dates import interval
+from .dates import Fact, interval
 from .load import Page
 
 # relation type -> (type of its object, what it covers)
@@ -40,19 +39,6 @@ RELATIONS = {
 }
 PERSON_ONLY = {"HELD_POSITION", "PLAYED_FOR", "COACHED", "EMPLOYED_BY", "EDUCATED_AT", "SPOUSE_OF", "MEMBER_OF_PARTY"}
 SUBJECT = "SUBJECT"  # what extraction calls the page's subject, whatever the passage calls it
-
-
-@dataclass(frozen=True)
-class Fact:
-    id: str
-    relation: str
-    value: str  # the object as the source words it
-    start: str
-    end: str
-    low: int
-    high: int
-    source: str  # the sentence it comes from
-    page: str
 
 
 def address() -> tuple[str, str]:

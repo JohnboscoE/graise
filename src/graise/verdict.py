@@ -1,7 +1,6 @@
 """What the record supports about one date. Sources often give only a year, so "held" needs both sides to be certain."""
 
-from .dates import bound
-from .graph import Fact
+from .dates import Fact, bound
 
 # Regulation (EU) 2024/1624, Article 45: at least 12 months of enhanced due diligence after leaving office.
 YEAR = 10000  # one year, in YYYYMMDD integers

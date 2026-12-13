@@ -1,0 +1,12 @@
+# Only the built site, the two functions and what they read. pyproject.toml is left out on purpose:
+# the online copy needs none of its packages.
+/*
+!/api
+!/demo
+/demo/people.json
+!/src
+!/web
+/web/*
+!/web/dist
+!/vercel.json
+__pycache__

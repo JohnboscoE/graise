@@ -2,9 +2,23 @@
 
 import calendar
 import re
+from dataclasses import dataclass
 
 MIN, MAX = 0, 99991231  # open start, open end
 _DATE = re.compile(r"(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?$")
+
+
+@dataclass(frozen=True)
+class Fact:
+    id: str
+    relation: str
+    value: str  # the object as the source words it
+    start: str
+    end: str
+    low: int
+    high: int
+    source: str  # the sentence it comes from
+    page: str
 
 
 def bound(text: str, upper: bool) -> int | None:
