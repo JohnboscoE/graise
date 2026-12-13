@@ -1,25 +1,16 @@
 """Check the environment: HydraDB is new enough and SelfGraph can write to and read from it."""
 
 import asyncio
-import os
 import sys
 from importlib.metadata import version
-from pathlib import Path
 
 from neo4j import GraphDatabase
 from selfgraph import HydraDBStore, SelfGraph
 
+from graise.graph import address
+
 MIN_HYDRADB = (0, 5, 0)
 NAMESPACE = "graise-setup-check"
-
-
-def settings() -> tuple[str, str]:
-    url = os.environ.get("HYDRADB_URL") or "bolt://127.0.0.1:7687"
-    token = os.environ.get("HYDRADB_TOKEN")
-    if not token:
-        home = Path(os.environ.get("GRAISE_HOME") or Path.home() / ".graise")
-        token = (home / "hydradb" / "auth-token").read_text().strip()
-    return url, token
 
 
 def check_version(url: str, token: str) -> str:
@@ -55,7 +46,7 @@ async def check_round_trip(url: str, token: str) -> None:
 
 
 def main() -> None:
-    url, token = settings()
+    url, token = address()
     print(f"HydraDB    {check_version(url, token)}")
     asyncio.run(check_round_trip(url, token))
     print(f"SelfGraph  {version('selfgraph')} (wrote and read a dated relation through HydraDB)")

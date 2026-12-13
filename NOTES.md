@@ -155,3 +155,21 @@ v5 against A, paired, 95% range over pages:
 - The people were picked for clear dates, and the site says so. The scores on it are typed into `web/src/results.json`
   from the dev run; replace them after the test run.
 - The date is written out (12 April 2007) because a browser date box shows 04/12/2007, which depends on the country.
+
+## Sun 13 Dec: how judges will run this, and what earlier events asked for
+
+Sources: hackhydra.hydradb.com (August event, official), one November entry's published form answers
+(github.com/toufiqfarhan0/hydradb-hack-nov, docs/SUBMISSION.md). No official list of winners was found; two projects
+call themselves winners of smaller HydraDB events (ClawForge, HydraSwarm) and neither gives the judges' reasons.
+The December page on Luma has no submission or judging details, so all of this is a guide, not this event's rules.
+
+- August required a form, a public repo with README, run steps, attribution and an open-source license, and a video of
+  3 minutes or less. No license or no video meant disqualification. Criteria: technical execution, use of HydraDB and
+  the graph, completeness and usability, quality of results, originality.
+- November's form asked two things: "What you measured, your baseline, and the improvement over it. Also where HydraDB
+  and the graph are doing the real work", and "Who wants it, and link to your social post tagging the HydraDB account".
+
+Tried as a judge, from a fresh clone with its own GRAISE_HOME: `make demo` failed (nothing installed the venv) and
+`make test` failed (no TimeQA data). Both now fetch what they need. Install took 108 s.
+HYDRADB_URL and HYDRADB_TOKEN stay empty unless the judge uses a HydraDB they already run; then both are needed.
+Still to do from the fresh clone: start HydraDB and the demo (skipped, the laptop was short of memory).

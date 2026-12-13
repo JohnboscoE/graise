@@ -55,11 +55,18 @@ class Fact:
     page: str
 
 
+def address() -> tuple[str, str]:
+    """HydraDB's URL and token: from the settings, or the local node started by `make db-start`."""
+    load_env()
+    url, token = os.environ.get("HYDRADB_URL"), os.environ.get("HYDRADB_TOKEN")
+    if url and not token:
+        raise SystemExit("HYDRADB_URL is set, so HYDRADB_TOKEN is needed too. Leave both empty to use the local node.")
+    return url or "bolt://127.0.0.1:7687", token or (HOME / "hydradb" / "auth-token").read_text().strip()
+
+
 @asynccontextmanager
 async def connect(ns: str) -> AsyncIterator[SelfGraph]:
-    load_env()
-    url = os.environ.get("HYDRADB_URL") or "bolt://127.0.0.1:7687"
-    token = os.environ.get("HYDRADB_TOKEN") or (HOME / "hydradb" / "auth-token").read_text().strip()
+    url, token = address()
     async with SelfGraph(
         HydraDBStore(url, auth=("neo4j", token)), namespace=ns, resolver="exact", contradiction="off"
     ) as graph:

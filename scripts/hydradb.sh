@@ -22,6 +22,15 @@ ours() {
   [[ "$(readlink "/proc/$pid/exe" 2>/dev/null)" == "$BIN" ]]
 }
 
+# A HydraDB of your own, named in the environment or in .env, is used as it is.
+own_url() {
+  local url="${HYDRADB_URL:-}"
+  if [[ -z "$url" && -f "$HERE/../.env" ]]; then
+    url="$(sed -n 's/^HYDRADB_URL=//p' "$HERE/../.env" | tail -1 | tr -d "\r\"' ")"
+  fi
+  echo "$url"
+}
+
 install() {
   if [[ ! -x "$BIN" ]]; then
     python3 -I "$HERE/fetch_hydradb.py" "$BIN"
@@ -34,8 +43,15 @@ install() {
 }
 
 start() {
+  local url; url="$(own_url)"
+  if [[ -n "$url" ]]; then echo "Using the HydraDB at $url (HYDRADB_URL)"; return; fi
   if ours && ready; then echo "HydraDB already running (pid $(cat "$PIDFILE"))"; return; fi
-  if ready; then echo "Another HydraDB node is already using $ADMIN; stop it first." >&2; exit 1; fi
+  if ready; then 
+    echo "Another HydraDB is already running here ($ADMIN). Stop it, or put its address and token in .env:" >&2
+    echo "  HYDRADB_URL=bolt://$BOLT" >&2
+    echo "  HYDRADB_TOKEN=<its token>" >&2
+    exit 1
+  fi
   install
   mkdir -p "$ROOT/store" "$ROOT/cache"
   if [[ ! -s "$ROOT/auth-token" ]]; then
