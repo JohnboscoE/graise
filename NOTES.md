@@ -127,3 +127,21 @@ v5 against A, paired, 95% range over pages:
 - The PEP slice is the product's use case and D is behind on it. It needs more dev pages before any claim.
 - These 20 pages have now been tuned on four times. Any further choice needs fresh dev pages.
 - At about 260 test questions the range is roughly 6 points either way, so a small lead could not be shown.
+
+### Dev result before the test (30 pages, 124 questions, 10 of the pages were new political-office pages)
+
+| slice | n | A EM | D EM | EM difference | A F1 | D F1 | F1 difference |
+|---|---|---|---|---|---|---|---|
+| all | 124 | 38.7% | 41.1% | +2.4 [-6.6, +10.8] | 45.3% | 53.5% | +8.2 [-0.6, +17.2] |
+| answerable | 106 | 35.8% | 43.4% | +7.5 [-1.8, +15.7] | 43.6% | 57.8% | +14.3 [+5.3, +23.5] |
+| unanswerable | 18 | 55.6% | 27.8% | -27.8 [-50.0, -6.2] | | | |
+| PEP (P39) | 62 | 41.9% | 35.5% | -6.5 [-19.4, +6.6] | 46.1% | 49.6% | +3.6 [-10.4, +16.8] |
+
+- The +5 EM gate is not met. D is not shown to beat A on EM, and is behind on EM for political offices.
+- Removed: the fallback to facts of any type. It was used 8 times and never produced a right answer.
+- Tried and dropped: a shared prompt rule to name offices without number or constituency (A +1, D -1 of 44).
+- Leading ordinals are stripped in code; the rule was chosen on the 10 new pages, so they are no longer unseen.
+- Some questions marked unanswerable are answered by the page. Example: the page says North American Aviation
+  owned Rocketdyne from 1955 to 1967, the question asks about early 1966 and the gold answer is empty.
+  Scores are left as the official scorer gives them.
+- Spent so far: $1.87 of $4.

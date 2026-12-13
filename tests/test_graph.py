@@ -3,7 +3,7 @@ import asyncio
 import pytest
 
 from graise.dates import MAX, MIN, interval
-from graise.graph import source_sentence, to_stints, without_abbreviation
+from graise.graph import source_sentence, to_stints, plain_name
 from graise.load import Page
 
 TEXT = "Gibson was MP from 1997 to 2001 . He was again MP from 2005 to 2009 . He liked tea ."
@@ -88,10 +88,11 @@ def test_subject_written_by_name_is_still_the_subject():
 
 @pytest.mark.parametrize(
     "value, stored",
-    [("Patrol Squadron 11 ( VP-11 )", "Patrol Squadron 11"), ("Seimas member (Democratic Labour Party)",) * 2, ("( NAA )",) * 2],
+    [("Patrol Squadron 11 ( VP-11 )", "Patrol Squadron 11"), ("Seimas member (Democratic Labour Party)",) * 2, ("( NAA )",) * 2,
+     ("29th mayor of San Diego", "mayor of San Diego"), ("4th Infantry Division",) * 2],
 )
-def test_only_a_trailing_abbreviation_is_dropped(value, stored):
-    assert without_abbreviation(value) == stored
+def test_plain_name(value, stored):
+    assert plain_name(value) == stored
 
 
 def test_source_sentence_is_empty_when_the_wording_is_not_in_the_text():

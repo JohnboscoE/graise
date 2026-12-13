@@ -79,8 +79,9 @@ def source_sentence(text: str, value: str, start: str, end: str) -> str:
     return max(named, key=lambda s: sum(y in s for y in years), default="").strip()
 
 
-def without_abbreviation(value: str) -> str:
-    """"North American Aviation ( NAA )" is stored as "North American Aviation"."""
+def plain_name(value: str) -> str:
+    """Drop what is not part of a name: "North American Aviation ( NAA )", "29th mayor of San Diego"."""
+    value = re.sub(r"^\d+(st|nd|rd|th) (?=[a-z])", "", value)
     return re.sub(r"\s*\(\s*[A-Z][\w-]{1,14}\s*\)$", "", value) or value
 
 
@@ -108,7 +109,7 @@ def to_stints(extracted: Extraction, page: Page) -> tuple[Extraction, list[dict]
             start, sep, end = (part.strip() for part in period.partition("/"))
             dates = interval(start, end) if sep else None
             if dates and isinstance(wording, str) and wording.strip():
-                value = without_abbreviation(wording.strip())
+                value = plain_name(wording.strip())
                 found.append((relation, kind, names[relation.to_entity], start, end, dates, value))
 
     person = any(kind in PERSON_ONLY for _, kind, *_ in found)

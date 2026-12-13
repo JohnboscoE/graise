@@ -51,7 +51,7 @@ def best_first(found: list[Fact], window: tuple[int, int] | None) -> list[Fact]:
     return sorted(found, key=fit)
 
 
-def render(name: str, found: list[Fact], lookup: Lookup | None, other_types: bool = False) -> str:
+def render(name: str, found: list[Fact], lookup: Lookup | None) -> str:
     """One subject's facts as the model sees them, best first."""
     if lookup:
         checked = (
@@ -60,8 +60,6 @@ def render(name: str, found: list[Fact], lookup: Lookup | None, other_types: boo
         )
     else:
         checked = "facts from the database, at any time."
-    if other_types:
-        checked += " None is filed under the type asked for, but the answer may be filed under another type."
     lines, shown = [f"{name}: {checked}"], set()
     for fact in found:
         kind = fact.relation.replace("_", " ").lower()
@@ -92,19 +90,15 @@ class Graise:
         types = [t for t in lookup.types if t in RELATIONS]
         subjects = await self.subjects(re.sub(r"'s?$", "", lookup.subject.strip()))
         found: list[tuple[str, Fact]] = []
-        for wanted in (types, []):  # any type, if extraction filed the fact under another one
-            for subject in subjects:
-                found += [(subject.name, f) for f in await facts(self.graph, self.ns, subject.id, wanted, window)]
-            if found:
-                break
+        for subject in subjects:
+            found += [(subject.name, f) for f in await facts(self.graph, self.ns, subject.id, types, window)]
         seconds = time.perf_counter() - start
         trace = {"lookup": lookup.model_dump(), "subjects": [s.id for s in subjects], "facts": [f.id for _, f in found]}
-        if not found:  # nothing recorded for that person and time: abstain without another call
+        if not found:  # nothing of that kind recorded for that time: abstain without another call
             return Answer("", "", usage, seconds, trace)
         names = dict.fromkeys(name for name, _ in found)
         context = "\n\n".join(
-            render(n, best_first([f for name, f in found if name == n], window), lookup if window else None, not wanted)
-            for n in names
+            render(n, best_first([f for name, f in found if name == n], window), lookup if window else None) for n in names
         )
         prediction, used = await answer(self.llm, question.text, context)
         total = Usage()
