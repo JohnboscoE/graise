@@ -19,7 +19,7 @@ ready() { curl -fsS -m 2 "http://$ADMIN/readyz" >/dev/null 2>&1; }
 ours() {
   [[ -f "$PIDFILE" ]] || return 1
   local pid; pid="$(cat "$PIDFILE")"
-  [[ "$(readlink "/proc/$pid/exe" 2>/dev/null)" == "$BIN" ]]
+  [[ "$(readlink "/proc/$pid/exe" 2>/dev/null)" == "$(readlink -f "$BIN")" ]]
 }
 
 # A HydraDB of your own, named in the environment or in .env, is used as it is.
