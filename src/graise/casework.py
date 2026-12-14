@@ -98,6 +98,7 @@ def review(posts: list[Fact], marks: dict[str, bool], date: str) -> dict:
     counted = [p for p in posts if marks.get(p.id) is not False]
     own = {p.id: _standing(p, day) for p in posts}
     standings = dict(own)
+    completed = {p.id for p in posts if any(_completes(p, q) for q in counted)}
     for p in posts:
         if fuller := [own[q.id] for q in counted if _completes(p, q)]:
             standings[p.id] = min(fuller, key=[*BEARING, "past", None].index)
@@ -112,7 +113,7 @@ def review(posts: list[Fact], marks: dict[str, bool], date: str) -> dict:
     why = WHY.get(best) or ("not_public" if best is None and any(standings.values()) else None)
 
     until = None
-    started = [p for p in counted if standings[p.id] and not any(_completes(p, q) for q in counted)]
+    started = [p for p in counted if standings[p.id] and p.id not in completed]
     if started and all(p.end != OPEN for p in started):
         until = _year_after(max(bound(p.end, upper=True) for p in started))
     return {
@@ -120,8 +121,10 @@ def review(posts: list[Fact], marks: dict[str, bool], date: str) -> dict:
         "why": why,
         "until": until,
         "standings": standings,
-        # the posts the standing rests on, the one that ended last first
-        "rests_on": [p.id for p in sorted(counted, key=lambda p: -p.high) if best and standings[p.id] == best],
+        # the posts the standing rests on: first those with dates of their own, the one that ended last in front
+        "rests_on": [
+            p.id for p in sorted(counted, key=lambda p: (p.id in completed, -p.high)) if best and standings[p.id] == best
+        ],
         "to_mark": [p.id for p in bearing if p.id not in marks],
         "disputes": [[a.id, b.id] for a, b in disputes],
     }

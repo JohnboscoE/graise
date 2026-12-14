@@ -136,6 +136,18 @@ def test_the_samples_come_once_and_lost_facts_are_put_back(desk):
     assert len(desk.records.customers()) == 6
 
 
+def test_a_first_start_that_was_cut_short_is_finished_by_the_next(desk, monkeypatch):
+    def stop():
+        raise KeyboardInterrupt
+
+    with monkeypatch.context() as cut:
+        cut.setattr(desk.records, "set_seeded", stop)
+        with pytest.raises(KeyboardInterrupt):
+            run(desk.open())
+    run(desk.open())
+    assert len(run(desk.overview("2026-12-14"))["customers"]) == 7
+
+
 def test_an_employer_that_a_post_already_names_is_not_shown_twice():
     def fact(kind, value, end="2017"):
         return Fact(value, kind, value, "2011", end, 20110101, 20171231, "", "a")

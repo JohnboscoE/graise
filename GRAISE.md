@@ -3,7 +3,9 @@
 Entry for **Prove It: the HydraDB Hackathon** (48 hours).
 Start: **Sun 13 Dec, 04:30 Lagos time** (09:00 IST). End: **Tue 15 Dec, 04:30 Lagos time** (09:00 IST).
 
-This file is the single source of truth for the build. Read it fully before writing code.
+> **This is the plan from before the build, kept as a record. It is out of date.** What was built and how to run it is in
+> [README.md](README.md); what changed and why is in [NOTES.md](NOTES.md). Some commands and files named below, such as
+> `make eval-quick` and the gold-graph condition C, were never built.
 
 ---
 

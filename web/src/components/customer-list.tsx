@@ -5,7 +5,7 @@ import { Guilloche } from "@/components/guilloche";
 import { Button } from "@/components/ui/button";
 import { type List, type Row, getList } from "@/lib/api";
 import { fade, lanes, span, ticks } from "@/lib/bars";
-import { period, toYear, today } from "@/lib/dates";
+import { period, say, toYear, today } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import { OUTCOME, POST, STANDING, count, reason, standingLabel, title } from "@/lib/words";
 
@@ -37,7 +37,7 @@ function Bars({ row, now, min, max }: { row: Row; now: number; min: number; max:
 function Todo({ row }: { row: Row }) {
   const { decision } = row;
   if (decision?.stale) return <p className="font-medium text-recent">Changed since the decision. Review it again.</p>;
-  if (decision) return <p className="text-ink/75">{OUTCOME[decision.outcome].done} by {decision.analyst}</p>;
+  if (decision) return <p className="text-ink/75">{OUTCOME[decision.outcome].done} for {say(decision.date)} by {decision.analyst}</p>;
   if (row.to_mark) return <p className="text-ink/75">{count(row.to_mark, "post")} to mark</p>;
   return <p className="text-ink/75">Ready for a decision</p>;
 }

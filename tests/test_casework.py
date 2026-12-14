@@ -134,3 +134,11 @@ def test_the_list_puts_those_who_may_need_checks_first():
 def test_a_date_that_is_not_a_day_is_refused(date):
     with pytest.raises(ValueError):
         review([], {}, date)
+
+
+def test_the_list_shows_the_post_whose_dates_decided():
+    """A post without an end can borrow its standing from a document that gives one. The list then shows that one."""
+    for end, standing in [("2015", "past"), ("2026-06-30", "recent"), ("2028", "in_office")]:
+        open_ended, full = post("2010", ".."), post("2010", end, doc="b")
+        row = customer_list([customer_page(customer("Ann", open_ended, full, documents=("a", "b")), {}, DAY)])[0]
+        assert (row["standing"], row["post"]["end"]) == (standing, end)

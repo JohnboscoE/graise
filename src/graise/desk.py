@@ -170,6 +170,8 @@ async def posts_of(graph: SelfGraph, ns: str, customers: list[str], day: int | N
 
     Starting from one node keeps HydraDB from scanning the whole graph. With a day, it leaves out posts that begin later."""
     found: dict[str, list[Fact]] = {c: [] for c in customers}
+    if not customers:
+        return found
     params: dict = {"ns": ns, "kinds": list(KINDS)}
     if len(customers) == 1:
         path = "MATCH (a {id: $who})-[r:RELATES]->(b) WHERE "
@@ -213,7 +215,7 @@ class Desk:
         self._reset_replies()
 
     async def open(self) -> None:
-        if not self.records.seeded():
+        if not self.records.seeded():  # if this was cut short before, what is already there is left as it is
             for c in json.loads(SAMPLES.read_text(encoding="utf-8"))["customers"]:
                 self._list_customer(c["name"], sample=True)
                 for d in c["documents"]:
@@ -347,11 +349,11 @@ class Desk:
         return Document(row["id"], (), row["text"], self.records.name(row["customer"]))
 
     def _list_customer(self, name: str, sample: bool = False) -> None:
-        self.records.write("INSERT INTO customers VALUES (?, ?, ?, ?)", entity_id("Person", name), name, int(sample), now())
+        self.records.write("INSERT OR IGNORE INTO customers VALUES (?, ?, ?, ?)", entity_id("Person", name), name, int(sample), now())
 
     def _list_document(self, page: Document, title: str, facts: dict, unread: int) -> None:
         values = page.id, entity_id("Person", page.name), title, page.text, json.dumps(facts, ensure_ascii=False), unread, now()
-        self.records.write("INSERT INTO documents VALUES (?, ?, ?, ?, ?, ?, ?)", *values)
+        self.records.write("INSERT OR IGNORE INTO documents VALUES (?, ?, ?, ?, ?, ?, ?)", *values)
 
     async def _store(self, page: Document, facts: dict) -> None:
         found, columns = stints(page, facts)

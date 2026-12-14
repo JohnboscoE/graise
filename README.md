@@ -101,6 +101,10 @@ WHERE m.etype = 'LISTS' AND m.is_current = true
 RETURN a.sid, r.g_value, r.g_start, r.g_end, r.g_source, r.g_page
 ```
 
+This check is date arithmetic, with no model. Its facts come from the same extraction, with the same prompt and model, as in
+the benchmark below. That is the part the benchmark speaks for: most of the gain over vector RAG comes from getting dated
+facts into the graph, which is what the desk reads.
+
 The rules on top are in [casework.py](src/graise/casework.py): what "left within 12 months" means when only a year is
 known, when two documents disagree, and when one fills in a date the other lacks.
 
