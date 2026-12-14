@@ -74,9 +74,9 @@ eval: $(VENV) $(TIMEQA) db-start
 report: $(VENV) $(TIMEQA)
 	$(PY) -m graise.report results/$(SPLIT)
 
-# No LLM key needed: the facts are in demo/people.json and HydraDB answers every check.
+# The screening desk. The sample customers need no LLM key: their facts are in demo/samples.json. New documents do.
 demo: $(VENV) db-start
-	$(PY) -m graise.demo
+	$(PY) -m graise.desk
 
 # Graise on your own text: make try TEXT=file.txt PERSON="Full Name" DATE=2015-03-10 (needs a key in .env).
 # Plain `make try` runs an example whose reply is saved, so it needs no key.

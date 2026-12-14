@@ -37,20 +37,28 @@ def line(fact: Fact) -> str:
     return f"{fact.value} ({start} to {end})"
 
 
-def quote(fact: Fact, text: str) -> str:
-    """The sentence to show for a fact, and a warning if it does not give the fact's dates.
+def evidence(fact: Fact, text: str) -> tuple[str, bool]:
+    """The sentence to show for a fact, "" if none names it, and whether that sentence gives the fact's dates.
 
     The stored sentence names the post in full. A later spell is often worded shorter ("returned as Attorney
     General in 2019"), so if the stored one has no year of the period, look for one that does and shares a word."""
     years = {d[:4] for d in (fact.start, fact.end) if d != ".."}
     if any(y in fact.source for y in years):
-        return fact.source
+        return fact.source, True
     words = {w for w in re.findall(r"\w{5,}", fact.value.lower())}
     dated = [s for s in re.split(r"(?<=[.!?]) +", text) if any(y in s for y in years) and words & set(re.findall(r"\w+", s.lower()))]
     if dated:
-        return max(dated, key=lambda s: len(words & set(re.findall(r"\w+", s.lower()))))
-    if fact.source:
-        return f"{fact.source} [names the post, not its dates: check them in the text]"
+        return max(dated, key=lambda s: len(words & set(re.findall(r"\w+", s.lower())))), True
+    return fact.source, False
+
+
+def quote(fact: Fact, text: str) -> str:
+    """The same for the terminal, with a warning if the sentence does not give the fact's dates."""
+    sentence, dated = evidence(fact, text)
+    if dated:
+        return sentence
+    if sentence:
+        return f"{sentence} [names the post, not its dates: check them in the text]"
     return "no single sentence names this post: check it in the text"
 
 

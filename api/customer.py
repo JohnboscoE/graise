@@ -8,4 +8,4 @@ from graise import hosted  # noqa: E402
 
 class handler(Reply):
     def do_GET(self) -> None:
-        self.send(200, hosted.people())
+        self.answer(hosted.customer)

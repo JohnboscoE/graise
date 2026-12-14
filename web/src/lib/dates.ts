@@ -1,4 +1,4 @@
-import type { Role } from "./api";
+import type { Period } from "./api";
 
 export const MONTHS = "January February March April May June July August September October November December".split(" ");
 export const OPEN = "..";
@@ -11,7 +11,7 @@ export function say(date: string): string {
   return day ? `${Number(day)} ${name} ${year}` : `${name} ${year}`;
 }
 
-export function period(role: Role): string {
+export function period(role: Period): string {
   if (role.start === OPEN) return `until ${say(role.end)}, start not recorded`;
   if (role.end === OPEN) return `from ${say(role.start)}, end not recorded`;
   return role.start === role.end ? say(role.start) : `${say(role.start)} to ${say(role.end)}`;
@@ -37,4 +37,10 @@ export function isDate(text: string): boolean {
   if (!/^[1-9]\d{3}-\d{2}-\d{2}$/.test(text)) return false;
   const day = new Date(`${text}T00:00:00Z`);
   return !Number.isNaN(day.getTime()) && day.toISOString().startsWith(text);
+}
+
+/** Today where the analyst is, not in Greenwich. */
+export function today(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }

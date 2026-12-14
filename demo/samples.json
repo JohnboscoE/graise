@@ -1,0 +1,761 @@
+{
+ "about": "Invented people, places and documents, so that no real person is screened.",
+ "customers": [
+  {
+   "name": "Ines Valcourt",
+   "documents": [
+    {
+     "title": "Senate of Norland, members’ register",
+     "text": "Ines Valcourt was elected to the Senate of Norland for the term from 1 February 2024 to 31 January 2028. Before that she was Mayor of Port Selby from May 2016 to January 2024. She studied law at Selby University from 1994 to 1999.",
+     "facts": {
+      "entities": [
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "SUBJECT",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       },
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "Senate of Norland",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       },
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "Mayor of Port Selby",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       },
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "Selby University",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       }
+      ],
+      "relations": [
+       {
+        "id": null,
+        "from_entity": "thing:subject",
+        "type": "HELD_POSITION",
+        "to_entity": "thing:senate-of-norland",
+        "properties": {
+         "2024-02-01/2028-01-31": "Senate of Norland"
+        },
+        "event_time": null,
+        "evidence": [
+         {
+          "source_id": "person:ines-valcourt/4ba571b1561f",
+          "chunk_id": "sv:b0482a97afdf52c8eb3b0d97:chunk:0",
+          "quote": null,
+          "start_offset": null,
+          "end_offset": null,
+          "confidence": null
+         }
+        ]
+       },
+       {
+        "id": null,
+        "from_entity": "thing:subject",
+        "type": "HELD_POSITION",
+        "to_entity": "thing:mayor-of-port-selby",
+        "properties": {
+         "2016-05/2024-01": "Mayor of Port Selby"
+        },
+        "event_time": null,
+        "evidence": [
+         {
+          "source_id": "person:ines-valcourt/4ba571b1561f",
+          "chunk_id": "sv:b0482a97afdf52c8eb3b0d97:chunk:0",
+          "quote": null,
+          "start_offset": null,
+          "end_offset": null,
+          "confidence": null
+         }
+        ]
+       },
+       {
+        "id": null,
+        "from_entity": "thing:subject",
+        "type": "EDUCATED_AT",
+        "to_entity": "thing:selby-university",
+        "properties": {
+         "1994/1999": "Selby University"
+        },
+        "event_time": null,
+        "evidence": [
+         {
+          "source_id": "person:ines-valcourt/4ba571b1561f",
+          "chunk_id": "sv:b0482a97afdf52c8eb3b0d97:chunk:0",
+          "quote": null,
+          "start_offset": null,
+          "end_offset": null,
+          "confidence": null
+         }
+        ]
+       }
+      ],
+      "preferences": [],
+      "decisions": []
+     }
+    }
+   ]
+  },
+  {
+   "name": "Viktor Halden",
+   "documents": [
+    {
+     "title": "Government of Carvania, list of former officials",
+     "text": "Viktor Halden was State Secretary for Infrastructure from 6 May 2019 to 28 November 2025. He was a member of the Carvanian Parliament from 2014 to 2019.",
+     "facts": {
+      "entities": [
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "SUBJECT",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       },
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "State Secretary for Infrastructure",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       },
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "member of the Carvanian Parliament",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       }
+      ],
+      "relations": [
+       {
+        "id": null,
+        "from_entity": "thing:subject",
+        "type": "HELD_POSITION",
+        "to_entity": "thing:state-secretary-for-infrastructure",
+        "properties": {
+         "2019-05-06/2025-11-28": "State Secretary for Infrastructure"
+        },
+        "event_time": null,
+        "evidence": [
+         {
+          "source_id": "person:viktor-halden/336f67e4f14a",
+          "chunk_id": "sv:be8d5bbaa8f78ce9b3a4cee4:chunk:0",
+          "quote": null,
+          "start_offset": null,
+          "end_offset": null,
+          "confidence": null
+         }
+        ]
+       },
+       {
+        "id": null,
+        "from_entity": "thing:subject",
+        "type": "HELD_POSITION",
+        "to_entity": "thing:member-of-the-carvanian-parliament",
+        "properties": {
+         "2014/2019": "member of the Carvanian Parliament"
+        },
+        "event_time": null,
+        "evidence": [
+         {
+          "source_id": "person:viktor-halden/336f67e4f14a",
+          "chunk_id": "sv:be8d5bbaa8f78ce9b3a4cee4:chunk:0",
+          "quote": null,
+          "start_offset": null,
+          "end_offset": null,
+          "confidence": null
+         }
+        ]
+       }
+      ],
+      "preferences": [],
+      "decisions": []
+     }
+    },
+    {
+     "title": "Carvania Courier, news report",
+     "text": "Viktor Halden has joined the board of the port operator Linmar. Halden, who was State Secretary for Infrastructure from May 2019 to February 2026, said he would not lobby his old ministry. He became a director of Linmar in April 2026.",
+     "facts": {
+      "entities": [
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "SUBJECT",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       },
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "State Secretary for Infrastructure",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       },
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "director of Linmar",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       }
+      ],
+      "relations": [
+       {
+        "id": null,
+        "from_entity": "thing:subject",
+        "type": "HELD_POSITION",
+        "to_entity": "thing:state-secretary-for-infrastructure",
+        "properties": {
+         "2019-05/2026-02": "State Secretary for Infrastructure"
+        },
+        "event_time": null,
+        "evidence": [
+         {
+          "source_id": "person:viktor-halden/2acd1b985616",
+          "chunk_id": "sv:5cefa75ac81ede0e098237dd:chunk:0",
+          "quote": null,
+          "start_offset": null,
+          "end_offset": null,
+          "confidence": null
+         }
+        ]
+       },
+       {
+        "id": null,
+        "from_entity": "thing:subject",
+        "type": "HELD_POSITION",
+        "to_entity": "thing:director-of-linmar",
+        "properties": {
+         "2026-04/..": "director of Linmar"
+        },
+        "event_time": null,
+        "evidence": [
+         {
+          "source_id": "person:viktor-halden/2acd1b985616",
+          "chunk_id": "sv:5cefa75ac81ede0e098237dd:chunk:0",
+          "quote": null,
+          "start_offset": null,
+          "end_offset": null,
+          "confidence": null
+         }
+        ]
+       }
+      ],
+      "preferences": [],
+      "decisions": []
+     }
+    }
+   ]
+  },
+  {
+   "name": "Tomas Reyhold",
+   "documents": [
+    {
+     "title": "Carvania Courier, profile",
+     "text": "Tomas Reyhold became Minister of Energy of Carvania on 4 March 2024. He had been chief executive of the state grid company Carvolt from 2017 to 2024.",
+     "facts": {
+      "entities": [
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "SUBJECT",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       },
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "Minister of Energy of Carvania",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       },
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "Carvolt",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       }
+      ],
+      "relations": [
+       {
+        "id": null,
+        "from_entity": "thing:subject",
+        "type": "HELD_POSITION",
+        "to_entity": "thing:minister-of-energy-of-carvania",
+        "properties": {
+         "2024-03-04/..": "Minister of Energy of Carvania"
+        },
+        "event_time": null,
+        "evidence": [
+         {
+          "source_id": "person:tomas-reyhold/ebfdf918a55f",
+          "chunk_id": "sv:b16a0542044355781daa0991:chunk:0",
+          "quote": null,
+          "start_offset": null,
+          "end_offset": null,
+          "confidence": null
+         }
+        ]
+       },
+       {
+        "id": null,
+        "from_entity": "thing:subject",
+        "type": "EMPLOYED_BY",
+        "to_entity": "thing:carvolt",
+        "properties": {
+         "2017/2024": "Carvolt"
+        },
+        "event_time": null,
+        "evidence": [
+         {
+          "source_id": "person:tomas-reyhold/ebfdf918a55f",
+          "chunk_id": "sv:b16a0542044355781daa0991:chunk:0",
+          "quote": null,
+          "start_offset": null,
+          "end_offset": null,
+          "confidence": null
+         }
+        ]
+       }
+      ],
+      "preferences": [],
+      "decisions": []
+     }
+    }
+   ]
+  },
+  {
+   "name": "Amara Lindqvist",
+   "documents": [
+    {
+     "title": "Central Bank of Norland, annual report",
+     "text": "Amara Lindqvist was Deputy Governor of the Central Bank of Norland from 1 July 2020 to 30 June 2026. She was an economist at the bank from 2008 to 2020.",
+     "facts": {
+      "entities": [
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "SUBJECT",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       },
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "Deputy Governor of the Central Bank",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       },
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "Central Bank of Norland",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       }
+      ],
+      "relations": [
+       {
+        "id": null,
+        "from_entity": "thing:subject",
+        "type": "HELD_POSITION",
+        "to_entity": "thing:deputy-governor-of-the-central-bank",
+        "properties": {
+         "2020-07-01/2026-06-30": "Deputy Governor of the Central Bank of Norland"
+        },
+        "event_time": null,
+        "evidence": [
+         {
+          "source_id": "person:amara-lindqvist/8b8f35b0e63d",
+          "chunk_id": "sv:ae3e003daa1d104f17f8dae3:chunk:0",
+          "quote": null,
+          "start_offset": null,
+          "end_offset": null,
+          "confidence": null
+         }
+        ]
+       },
+       {
+        "id": null,
+        "from_entity": "thing:subject",
+        "type": "EMPLOYED_BY",
+        "to_entity": "thing:central-bank-of-norland",
+        "properties": {
+         "2008/2020": "the bank"
+        },
+        "event_time": null,
+        "evidence": [
+         {
+          "source_id": "person:amara-lindqvist/8b8f35b0e63d",
+          "chunk_id": "sv:ae3e003daa1d104f17f8dae3:chunk:0",
+          "quote": null,
+          "start_offset": null,
+          "end_offset": null,
+          "confidence": null
+         }
+        ]
+       }
+      ],
+      "preferences": [],
+      "decisions": []
+     }
+    }
+   ]
+  },
+  {
+   "name": "Pilar Sorensen",
+   "documents": [
+    {
+     "title": "Company website, about our partners",
+     "text": "Pilar Sorensen is a founding partner of Sorensen Advisory, which she set up in 2016. She was Mayor of Eastmere from 2008 to 2015 and a member of the Eastmere City Council from 2003 to 2008.",
+     "facts": {
+      "entities": [
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "SUBJECT",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       },
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "Sorensen Advisory",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       },
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "Mayor of Eastmere",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       },
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "Eastmere City Council",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       }
+      ],
+      "relations": [
+       {
+        "id": null,
+        "from_entity": "thing:subject",
+        "type": "OTHER",
+        "to_entity": "thing:sorensen-advisory",
+        "properties": {
+         "2016/..": "founding partner of Sorensen Advisory"
+        },
+        "event_time": null,
+        "evidence": [
+         {
+          "source_id": "person:pilar-sorensen/ce4c49f12a2c",
+          "chunk_id": "sv:fc257a6ca0ab56cea2424fee:chunk:0",
+          "quote": null,
+          "start_offset": null,
+          "end_offset": null,
+          "confidence": null
+         }
+        ]
+       },
+       {
+        "id": null,
+        "from_entity": "thing:subject",
+        "type": "HELD_POSITION",
+        "to_entity": "thing:mayor-of-eastmere",
+        "properties": {
+         "2008/2015": "Mayor of Eastmere"
+        },
+        "event_time": null,
+        "evidence": [
+         {
+          "source_id": "person:pilar-sorensen/ce4c49f12a2c",
+          "chunk_id": "sv:fc257a6ca0ab56cea2424fee:chunk:0",
+          "quote": null,
+          "start_offset": null,
+          "end_offset": null,
+          "confidence": null
+         }
+        ]
+       },
+       {
+        "id": null,
+        "from_entity": "thing:subject",
+        "type": "MEMBER_OF",
+        "to_entity": "thing:eastmere-city-council",
+        "properties": {
+         "2003/2008": "Eastmere City Council"
+        },
+        "event_time": null,
+        "evidence": [
+         {
+          "source_id": "person:pilar-sorensen/ce4c49f12a2c",
+          "chunk_id": "sv:fc257a6ca0ab56cea2424fee:chunk:0",
+          "quote": null,
+          "start_offset": null,
+          "end_offset": null,
+          "confidence": null
+         }
+        ]
+       }
+      ],
+      "preferences": [],
+      "decisions": []
+     }
+    }
+   ]
+  },
+  {
+   "name": "Owen Pratt",
+   "documents": [
+    {
+     "title": "Harrow Field School, staff page",
+     "text": "Owen Pratt has been head teacher of Harrow Field School since September 2017. He was deputy head teacher of Lowmoor Academy from 2011 to 2017.",
+     "facts": {
+      "entities": [
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "SUBJECT",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       },
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "head teacher of Harrow Field School",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       },
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "Harrow Field School",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       },
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "deputy head teacher of Lowmoor Academy",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       },
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "Lowmoor Academy",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       }
+      ],
+      "relations": [
+       {
+        "id": null,
+        "from_entity": "thing:subject",
+        "type": "HELD_POSITION",
+        "to_entity": "thing:head-teacher-of-harrow-field-school",
+        "properties": {
+         "2017-09/..": "head teacher of Harrow Field School"
+        },
+        "event_time": null,
+        "evidence": [
+         {
+          "source_id": "person:owen-pratt/d69d01f67fc6",
+          "chunk_id": "sv:51a738338c874ae36410b5b8:chunk:0",
+          "quote": null,
+          "start_offset": null,
+          "end_offset": null,
+          "confidence": null
+         }
+        ]
+       },
+       {
+        "id": null,
+        "from_entity": "thing:subject",
+        "type": "EMPLOYED_BY",
+        "to_entity": "thing:harrow-field-school",
+        "properties": {
+         "2017-09/..": "Harrow Field School"
+        },
+        "event_time": null,
+        "evidence": [
+         {
+          "source_id": "person:owen-pratt/d69d01f67fc6",
+          "chunk_id": "sv:51a738338c874ae36410b5b8:chunk:0",
+          "quote": null,
+          "start_offset": null,
+          "end_offset": null,
+          "confidence": null
+         }
+        ]
+       },
+       {
+        "id": null,
+        "from_entity": "thing:subject",
+        "type": "HELD_POSITION",
+        "to_entity": "thing:deputy-head-teacher-of-lowmoor-academy",
+        "properties": {
+         "2011/2017": "deputy head teacher of Lowmoor Academy"
+        },
+        "event_time": null,
+        "evidence": [
+         {
+          "source_id": "person:owen-pratt/d69d01f67fc6",
+          "chunk_id": "sv:51a738338c874ae36410b5b8:chunk:0",
+          "quote": null,
+          "start_offset": null,
+          "end_offset": null,
+          "confidence": null
+         }
+        ]
+       },
+       {
+        "id": null,
+        "from_entity": "thing:subject",
+        "type": "EMPLOYED_BY",
+        "to_entity": "thing:lowmoor-academy",
+        "properties": {
+         "2011/2017": "Lowmoor Academy"
+        },
+        "event_time": null,
+        "evidence": [
+         {
+          "source_id": "person:owen-pratt/d69d01f67fc6",
+          "chunk_id": "sv:51a738338c874ae36410b5b8:chunk:0",
+          "quote": null,
+          "start_offset": null,
+          "end_offset": null,
+          "confidence": null
+         }
+        ]
+       }
+      ],
+      "preferences": [],
+      "decisions": []
+     }
+    }
+   ]
+  },
+  {
+   "name": "Daniel Okonjo",
+   "documents": [
+    {
+     "title": "Embassy newsletter",
+     "text": "Daniel Okonjo was Ambassador of Norland to Carvania from 2021 to 2026. He was consul in Port Selby from 2015 to 2019.",
+     "facts": {
+      "entities": [
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "SUBJECT",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       },
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "Ambassador of Norland to Carvania",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       },
+       {
+        "id": null,
+        "type": "Thing",
+        "name": "consul in Port Selby",
+        "aliases": [],
+        "external_ids": {},
+        "properties": {}
+       }
+      ],
+      "relations": [
+       {
+        "id": null,
+        "from_entity": "thing:subject",
+        "type": "HELD_POSITION",
+        "to_entity": "thing:ambassador-of-norland-to-carvania",
+        "properties": {
+         "2021/2026": "Ambassador of Norland to Carvania"
+        },
+        "event_time": null,
+        "evidence": [
+         {
+          "source_id": "person:daniel-okonjo/66b2e9896971",
+          "chunk_id": "sv:96612230091f716e6155162b:chunk:0",
+          "quote": null,
+          "start_offset": null,
+          "end_offset": null,
+          "confidence": null
+         }
+        ]
+       },
+       {
+        "id": null,
+        "from_entity": "thing:subject",
+        "type": "HELD_POSITION",
+        "to_entity": "thing:consul-in-port-selby",
+        "properties": {
+         "2015/2019": "consul in Port Selby"
+        },
+        "event_time": null,
+        "evidence": [
+         {
+          "source_id": "person:daniel-okonjo/66b2e9896971",
+          "chunk_id": "sv:96612230091f716e6155162b:chunk:0",
+          "quote": null,
+          "start_offset": null,
+          "end_offset": null,
+          "confidence": null
+         }
+        ]
+       }
+      ],
+      "preferences": [],
+      "decisions": []
+     }
+    }
+   ]
+  }
+ ],
+ "model": "qwen3.8-max"
+}

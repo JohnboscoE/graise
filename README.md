@@ -1,16 +1,31 @@
 # Graise
 
-Ask who held a job on a given date. Vector RAG can find the right person and still give the wrong year. Graise stores
-each role with its dates and checks them.
+A screening desk for compliance teams: who on your customer list held public office on a given day, and what proves it.
+
+Graise reads the documents you hold on each customer, stores every post with its dates in a graph, and checks the whole
+list against one day. The analyst decides. Graise keeps the evidence for the auditor.
 
 Built for *Prove It: the HydraDB Hackathon*, on [HydraDB](https://github.com/hydra-db/hydradb) and
 [SelfGraph](https://github.com/hydra-db/selfgraph).
 
 **Try it in your browser: [graise.vercel.app](https://graise.vercel.app)**
 
-> **Result:** on 227 questions from TimeQA's hard test file, Graise gets 51.1% exactly right and vector RAG 41.4%, with the
-> same pages, model and answer prompt. The lead is 9.7 points (95% range 1.8 to 17.7). It costs over four times as much
-> per question, and it answers too often when the benchmark says there is no answer.
+![The customer list: seven customers on one time axis, with a line at the chosen day](docs/desk.png)
+
+## What it does
+
+1. **The list.** Each customer is in office, left within 12 months, left earlier, or unclear. Drag the day and the whole list
+   is checked again.
+2. **The documents.** Add a customer with a text about them. Graise finds the posts, their dates and the sentence behind each.
+3. **Disagreements.** If two documents give different dates for one post and it matters on that day, the customer is
+   "unclear", and you see both dates side by side.
+4. **The decision.** You mark which posts count as public office, then clear the match or keep the extra checks, with a reason.
+5. **The case file.** One page to print: the decision, the posts, the sentences they rest on and the documents read. It keeps what
+   you saw that day, and says so if the documents or marks change later.
+
+> **Why trust the engine:** on 227 questions from TimeQA's hard test file, Graise gets 51.1% exactly right and vector RAG
+> 41.4%, with the same pages, model and answer prompt. The lead is 9.7 points (95% range 1.8 to 17.7). It costs over four
+> times as much per question, and it answers too often when the benchmark says there is no answer.
 
 ## Try it
 
@@ -18,9 +33,9 @@ You need Linux or WSL on x86-64, Python 3.11 or newer with `venv`, `make` and `c
 
 ```bash
 git clone https://github.com/JohnboscoE/graise && cd graise
-make demo      # installs the packages, downloads and starts HydraDB, then serves http://localhost:8000
+make demo      # installs the packages, downloads and starts HydraDB, then serves the desk on http://localhost:8000
 make eval      # runs the benchmark again, no model key needed; downloads TimeQA (144 MB) the first time
-make try       # reads a short text and checks a date in it; works on your own text too, see below
+make try       # the same reading and date check in the terminal, for one text
 make test
 make db-stop   # stops HydraDB when you are done
 ```
@@ -30,17 +45,28 @@ If HydraDB reports missing libraries, run `sudo apt-get install -y libgraphblas-
 `HYDRADB_URL` and `HYDRADB_TOKEN` can stay empty: `make` starts a local node and creates its token. To use a HydraDB
 you already run (0.5.0 or newer), copy `.env.example` to `.env` and fill in both.
 
-The demo covers eight people. Pick one and a date, and it answers yes, no, possibly or nothing on record, with the
-dates and, for nearly every role, the sentence it came from. The [online copy](https://graise.vercel.app) runs the same date check
-on facts saved from HydraDB, because its host cannot keep a HydraDB node running. `make demo` asks HydraDB itself.
+The desk starts with seven sample customers. They and their documents are invented, so that no real person is screened. Under
+"Add a customer", the example document also works without a key, because the model's reply to it is saved.
 
-### Try it on your own text
+The [online copy](https://graise.vercel.app) has the same list, marks, decisions and case files, but cannot read new documents:
+its host cannot keep a HydraDB node running. It checks posts saved from HydraDB, and keeps your marks and decisions in your browser.
 
-`make try` runs the whole path on an invented example: the model's dated facts go into HydraDB, and HydraDB checks the day. The
-example's reply is saved, so it needs no key. For your own text, the model has to read it, so you need a key:
+### Use your own documents
+
+The model has to read a new document, so you need a key:
 
 ```bash
 cp .env.example .env         # fill in LLM_API_KEY, LLM_BASE_URL and LLM_MODEL (any OpenAI-compatible endpoint)
+make demo                    # then "Add a customer"
+```
+
+The text goes to the model you set and is otherwise kept on your computer, in HydraDB and in `~/.graise/desk`. Removing a
+customer deletes the documents, posts, marks and decisions from both.
+
+The same works in the terminal. `make try` runs the whole path on an invented example: the model's dated facts go into HydraDB, and HydraDB checks the day. The
+example's reply is saved, so it needs no key. For your own text:
+
+```bash
 make try TEXT=bio.txt PERSON="Full Name" DATE=2015-03-10
 ```
 
@@ -51,7 +77,8 @@ costs, set `LLM_PRICES` too. Set `LLM_BUDGET` to cap the spending. We tested wit
 ## Engineering
 
 ```text
-text ──SelfGraph + LLM──▶ (person)-[role, start, end, source]->(office) in HydraDB
+document ──SelfGraph + LLM──▶ (person)-[role, start, end, source]->(office) in HydraDB
+the list  ──HydraDB: list ▶ customers ▶ posts begun by the day──▶ date rules ──▶ standing + sources, no model used
 question ──LLM──▶ person, kind of fact, dates ──HydraDB interval query──▶ facts that overlap ──LLM──▶ answer + sources
 ```
 
@@ -63,6 +90,19 @@ MATCH (a {id: $subject})-[r:RELATES]->(b)
 WHERE r.ns = $ns AND r.is_current = true AND (r.etype = $t0) AND r.g_low <= $high AND r.g_high >= $low
 RETURN r.g_value, r.g_start, r.g_end, r.g_source
 ```
+
+The desk uses the same facts. The customer list is a node of its own, so one query walks from the list to every customer to
+every post that had begun by the day, without scanning the graph:
+
+```cypher
+MATCH (l {id: $list})-[m:RELATES]->(a)-[r:RELATES]->(b)
+WHERE m.etype = 'LISTS' AND m.is_current = true
+  AND r.ns = $ns AND r.is_current = true AND r.etype IN $kinds AND r.g_low <= $day
+RETURN a.sid, r.g_value, r.g_start, r.g_end, r.g_source, r.g_page
+```
+
+The rules on top are in [casework.py](src/graise/casework.py): what "left within 12 months" means when only a year is
+known, when two documents disagree, and when one fills in a date the other lacks.
 
 - Every spell in an office is its own relation, so someone can hold two roles at once or return to an old one.
 - Vague dates stay vague. "Until 1971" covers the whole of 1971, so a day in that year gets "possibly", not "yes".
@@ -100,7 +140,7 @@ the model compared the dates itself.
   per person.
 - On political offices it did help, where people hold many overlapping posts. That is 4 questions on a small group, and the
   practice run did not show it, so treat it as a lead to follow, not as proven.
-- The check makes each question's context about a fifth smaller, and the demo relies on it to answer without a model.
+- The check makes each question's context about a fifth smaller, and the desk relies on stored dates to answer without a model.
 
 **Where Graise loses.** It gave an answer to 14 of the 31 questions that have none. In 8 of those 14, it had found a fact with no
 recorded end: "signed in 2010" still counts as possible in 2013.
@@ -128,10 +168,10 @@ must know whether a customer is or was a politically exposed person (PEP), and t
 **Why now.** Under the EU's anti-money-laundering regulation
 ([2024/1624, Article 45](https://www.springlex.eu/en/packages/aml/amlr-regulation/article-45/)), extra checks on a former
 PEP continue for at least 12 months after they leave office. "Did this person hold office in the 12 months before this
-date?" is the question Graise asks HydraDB.
+date?" is what the desk answers for every customer at once.
 
-**Why they would pay.** An analyst has to show why a match was cleared or kept. Graise gives the role, its dates and the
-sentence behind it, and says when the source is too vague to decide.
+**Why they would pay.** An analyst has to show why a match was cleared or kept. The case file holds the post, its dates, the
+sentence behind it and the analyst's reason, and the desk says when the documents are too vague or disagree.
 
 **Not proven yet.** We have not tested it on real screening files or with paying customers. Wikipedia biographies stand
 in for them here because roles are written the same way, as periods in running text.
@@ -144,7 +184,11 @@ in for them here because roles are written the same way, as periods in running t
 - Temperature 0 does not make a model fully repeatable, so `FRESH` runs can differ a little.
 - The scored runs used a model endpoint from another hackathon that is not open to everyone. Any OpenAI-compatible
   endpoint works: set the `LLM_` values in `.env`.
-- The demo people were picked because their pages have clear dates. Do not use it to screen anyone.
+- The desk knows only what its documents say. It does not search for people or decide which posts count as public office.
+- Two wordings are compared by their words, so a disagreement between very different names for one post is not flagged. Both
+  posts are still listed.
+- It reads plain text, not PDF, and has no user accounts: it is for one analyst on one computer. The benchmark tested the reading and
+  the date queries, not the desk's own rules, which have tests in `tests/`.
 
 ## How it was built
 

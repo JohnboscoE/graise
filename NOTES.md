@@ -212,3 +212,19 @@ replies gave the same 681 answers. Total spent: $3.73 of $4. No more model calls
 - D minus E: -1.3 EM [-5.4, +2.9]. The date filter does not raise accuracy overall. On political offices it is +9.8
   [+2.3, +20.0], but that is 41 questions on 11 pages, one of several groups looked at, and dev did not show it.
 - D is worse on questions with no answer: 54.8% against 83.9%.
+
+## Mon 14 Dec: from demo to product
+
+A host wrote that everyone focuses on benchmarks and that they want a product, with an engine strong enough to beat RAG on
+them. The engine stays as tested: its prompts, settings and code paths for the benchmark did not change after the final test.
+
+- Built the screening desk (`desk.py`, `casework.py`): customer list, documents, marks, decision, case file. It replaces the
+  eight-person demo. The sample customers are invented; reading their eight documents cost $0.02. Spent so far: $3.76 of $4.
+- Alternatives: keep the one-person checker and add an upload (does not match how analysts work), or a question box over
+  documents (is the benchmark again). An always-on public server would let visitors add documents; left out for cost.
+- A post without a mark counts. Leaving it out would let someone drop out of the check without anyone having looked.
+- If two documents disagree and it matters on the day, the standing is "unclear". Extra checks are dated from the later one.
+- Council seats were read as memberships and a state company as an employer, so the desk lists those kinds of fact too.
+- `a.id IN $who` made HydraDB scan the whole graph, so the list is now a node with a link to each customer.
+- SelfGraph 0.3.0 has no call that deletes a source, only one that marks it as replaced. The desk deletes the text, evidence and
+  source nodes itself; `tests/test_hydradb.py` checks on a real node that none are left.

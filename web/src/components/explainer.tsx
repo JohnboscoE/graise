@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * What Graise does, on one real example. The dates marked in the sentence become the bar on the timeline.
- * Facts and answer are the demo's own: ask it about Joan Clos on 1 May 2001.
+ * Facts and answer are Graise's own, from a practice page of the benchmark.
  */
 const STEPS = [
   { name: "Read", text: "A language model finds the posts in a text, with their dates.", ms: 4200 },

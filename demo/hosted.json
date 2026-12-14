@@ -1,1029 +1,312 @@
 [
  {
-  "id": "/wiki/Joan_Clos",
-  "name": "Joan Clos",
-  "roles": [
+  "id": "person:amara-lindqvist",
+  "name": "Amara Lindqvist",
+  "sample": true,
+  "documents": [
    {
-    "id": "relation:d01a1f1d67149a72642f",
-    "relation": "HELD_POSITION",
-    "value": "chairman of the Spanish Society of Epidemiology and Healthcare Administration",
-    "start": "1981",
-    "end": "1991",
-    "low": 19810101,
-    "high": 19911231,
-    "source": "Between 1981 and 1991 he was the chairman of the Spanish Society of Epidemiology and Healthcare Administration .",
-    "page": "/wiki/Joan_Clos"
-   },
-   {
-    "id": "relation:b5705b785835678ff618",
-    "relation": "HELD_POSITION",
-    "value": "councillor on the Barcelona Council",
-    "start": "1993",
-    "end": "..",
-    "low": 19930101,
-    "high": 99991231,
-    "source": "In 1993 he was elected councillor on the Barcelona Council for the PSC ( Catalonia Socialist Party ) .",
-    "page": "/wiki/Joan_Clos"
-   },
-   {
-    "id": "relation:907aac123189ec99e304",
-    "relation": "HELD_POSITION",
-    "value": "mayor of Barcelona",
-    "start": "1997-09",
-    "end": "2006-09",
-    "low": 19970901,
-    "high": 20060930,
-    "source": "Joan Clos Joan Clos i Matheu , ( ; born 29 June 1949 ) is a Spanish politician who was mayor of Barcelona , Spain from September 1997 to September 2006 .",
-    "page": "/wiki/Joan_Clos"
-   },
-   {
-    "id": "relation:8f865121f1edbb33f107",
-    "relation": "HELD_POSITION",
-    "value": "Minister of Industry , Tourism and Trade",
-    "start": "2006-09",
-    "end": "2008-07",
-    "low": 20060901,
-    "high": 20080731,
-    "source": "In September 2006 , he left Barcelona Town Hall , after nine years of office , as he was appointed Minister of Industry , Tourism and Trade by Spanish Prime Minister José Luis Rodríguez Zapatero .",
-    "page": "/wiki/Joan_Clos"
-   },
-   {
-    "id": "relation:b60cbe66eb35872a88c0",
-    "relation": "HELD_POSITION",
-    "value": "Spanish Ambassador in Turkey and Azerbaijan",
-    "start": "2008-07",
-    "end": "2010-10-18",
-    "low": 20080701,
-    "high": 20101018,
-    "source": "After a stint as the Spanish Ambassador in Turkey and Azerbaijan , in 2010 he was appointed as Executive Director of the United Nations Human Settlements Programme , ( UN-HABITAT ) , and Under Secretary General of the United Nations .",
-    "page": "/wiki/Joan_Clos"
-   },
-   {
-    "id": "relation:6acdfe6638bfe3d4cd1b",
-    "relation": "HELD_POSITION",
-    "value": "Executive Director of the United Nations Human Settlements Programme ,",
-    "start": "2010-10-18",
-    "end": "..",
-    "low": 20101018,
-    "high": 99991231,
-    "source": "After a stint as the Spanish Ambassador in Turkey and Azerbaijan , in 2010 he was appointed as Executive Director of the United Nations Human Settlements Programme , ( UN-HABITAT ) , and Under Secretary General of the United Nations .",
-    "page": "/wiki/Joan_Clos"
-   },
-   {
-    "id": "relation:2be55741344359436ede",
-    "relation": "HELD_POSITION",
-    "value": "Secretary-General of the Habitat III Conference",
-    "start": "2012",
-    "end": "..",
-    "low": 20120101,
-    "high": 99991231,
-    "source": "Ban Ki-moon appointed Clos as a Secretary-General of the Habitat III Conference and to act as a focal point on behalf of the United Nations .",
-    "page": "/wiki/Joan_Clos"
+    "id": "person:amara-lindqvist/8b8f35b0e63d",
+    "title": "Central Bank of Norland, annual report",
+    "text": "Amara Lindqvist was Deputy Governor of the Central Bank of Norland from 1 July 2020 to 30 June 2026. She was an economist at the bank from 2008 to 2020.",
+    "unread": 0,
+    "added": "2026-12-14T00:27:56+00:00"
    }
   ],
-  "url": "https://en.wikipedia.org/wiki/Joan_Clos",
-  "questions": [
+  "posts": [
    {
-    "question": "Joan Clos took which position between Dec 1990 and Jun 1991?",
-    "expected": [
-     "councillor on the Barcelona Council for the PSC"
-    ],
-    "rag": "",
-    "graise": "chairman of the Spanish Society of Epidemiology and Healthcare Administration",
-    "rag_correct": false,
-    "graise_correct": false
+    "id": "relation:9f2afac10032c6f7ab73",
+    "kind": "EMPLOYED_BY",
+    "value": "the bank",
+    "start": "2008",
+    "end": "2020",
+    "low": 20080101,
+    "high": 20201231,
+    "quote": "She was an economist at the bank from 2008 to 2020.",
+    "dated": true,
+    "document": "person:amara-lindqvist/8b8f35b0e63d"
    },
    {
-    "question": "Joan Clos took which position in Sep 1999?",
-    "expected": [
-     "mayor of Barcelona"
-    ],
-    "rag": "mayor of Barcelona",
-    "graise": "mayor of Barcelona",
-    "rag_correct": true,
-    "graise_correct": true
-   },
-   {
-    "question": "Joan Clos took which position in 2006?",
-    "expected": [
-     "mayor of Barcelona",
-     "Minister of Industry , Tourism and Trade"
-    ],
-    "rag": "Minister of Industry, Tourism and Trade",
-    "graise": "Minister of Industry , Tourism and Trade",
-    "rag_correct": true,
-    "graise_correct": true
-   },
-   {
-    "question": "Joan Clos took which position in Apr 2008?",
-    "expected": [],
-    "rag": "",
-    "graise": "Minister of Industry , Tourism and Trade",
-    "rag_correct": true,
-    "graise_correct": false
-   },
-   {
-    "question": "Joan Clos took which position in Jun 2008?",
-    "expected": [
-     "Spanish Ambassador in Turkey and Azerbaijan"
-    ],
-    "rag": "",
-    "graise": "Minister of Industry , Tourism and Trade",
-    "rag_correct": false,
-    "graise_correct": false
+    "id": "relation:997b44c2d048770abe4e",
+    "kind": "HELD_POSITION",
+    "value": "Deputy Governor of the Central Bank of Norland",
+    "start": "2020-07-01",
+    "end": "2026-06-30",
+    "low": 20200701,
+    "high": 20260630,
+    "quote": "Amara Lindqvist was Deputy Governor of the Central Bank of Norland from 1 July 2020 to 30 June 2026.",
+    "dated": true,
+    "document": "person:amara-lindqvist/8b8f35b0e63d"
    }
   ]
  },
  {
-  "id": "/wiki/Mike_Nahan",
-  "name": "Mike Nahan",
-  "roles": [
+  "id": "person:daniel-okonjo",
+  "name": "Daniel Okonjo",
+  "sample": true,
+  "documents": [
    {
-    "id": "relation:7f554995c212e83c5ca7",
-    "relation": "HELD_POSITION",
-    "value": "Executive Director of the IPA",
-    "start": "1995",
-    "end": "2005",
-    "low": 19950101,
-    "high": 20051231,
-    "source": "Between 1995 and 2005 he was Executive Director of the IPA .",
-    "page": "/wiki/Mike_Nahan"
+    "id": "person:daniel-okonjo/66b2e9896971",
+    "title": "Embassy newsletter",
+    "text": "Daniel Okonjo was Ambassador of Norland to Carvania from 2021 to 2026. He was consul in Port Selby from 2015 to 2019.",
+    "unread": 0,
+    "added": "2026-12-14T00:27:56+00:00"
+   }
+  ],
+  "posts": [
+   {
+    "id": "relation:6abe239ec332ec3b445b",
+    "kind": "HELD_POSITION",
+    "value": "consul in Port Selby",
+    "start": "2015",
+    "end": "2019",
+    "low": 20150101,
+    "high": 20191231,
+    "quote": "He was consul in Port Selby from 2015 to 2019.",
+    "dated": true,
+    "document": "person:daniel-okonjo/66b2e9896971"
    },
    {
-    "id": "relation:75fe886738afcd0e0e3d",
-    "relation": "HELD_POSITION",
-    "value": "Minister for Energy, Finance, and Citizenship and Multicultural Interests",
-    "start": "2013",
-    "end": "2014-03-14",
-    "low": 20130101,
-    "high": 20140314,
-    "source": "After the Liberal/National government was reelected at the 2013 Western Australian state election , Nahan was promoted to cabinet as Minister for Energy , Finance , and Citizenship and Multicultural Interests by Premier Colin Barnett .",
-    "page": "/wiki/Mike_Nahan"
+    "id": "relation:48f8d8081ed24df91dff",
+    "kind": "HELD_POSITION",
+    "value": "Ambassador of Norland to Carvania",
+    "start": "2021",
+    "end": "2026",
+    "low": 20210101,
+    "high": 20261231,
+    "quote": "Daniel Okonjo was Ambassador of Norland to Carvania from 2021 to 2026.",
+    "dated": true,
+    "document": "person:daniel-okonjo/66b2e9896971"
+   }
+  ]
+ },
+ {
+  "id": "person:ines-valcourt",
+  "name": "Ines Valcourt",
+  "sample": true,
+  "documents": [
+   {
+    "id": "person:ines-valcourt/4ba571b1561f",
+    "title": "Senate of Norland, members’ register",
+    "text": "Ines Valcourt was elected to the Senate of Norland for the term from 1 February 2024 to 31 January 2028. Before that she was Mayor of Port Selby from May 2016 to January 2024. She studied law at Selby University from 1994 to 1999.",
+    "unread": 0,
+    "added": "2026-12-14T00:27:56+00:00"
+   }
+  ],
+  "posts": [
+   {
+    "id": "relation:a9e5c915a13357328cf2",
+    "kind": "HELD_POSITION",
+    "value": "Mayor of Port Selby",
+    "start": "2016-05",
+    "end": "2024-01",
+    "low": 20160501,
+    "high": 20240131,
+    "quote": "Before that she was Mayor of Port Selby from May 2016 to January 2024.",
+    "dated": true,
+    "document": "person:ines-valcourt/4ba571b1561f"
    },
    {
-    "id": "relation:962c03a93e02f353bcdf",
-    "relation": "HELD_POSITION",
-    "value": "Treasurer of Western Australia",
-    "start": "2014-03-14",
-    "end": "2017-03",
-    "low": 20140314,
-    "high": 20170331,
-    "source": "He served as Treasurer of Western Australia under the Barnett Ministry from March 2014 until the governments fall in March 2017 .",
-    "page": "/wiki/Mike_Nahan"
+    "id": "relation:c9f20c3b87a1c5a0b5bd",
+    "kind": "HELD_POSITION",
+    "value": "Senate of Norland",
+    "start": "2024-02-01",
+    "end": "2028-01-31",
+    "low": 20240201,
+    "high": 20280131,
+    "quote": "Ines Valcourt was elected to the Senate of Norland for the term from 1 February 2024 to 31 January 2028.",
+    "dated": true,
+    "document": "person:ines-valcourt/4ba571b1561f"
+   }
+  ]
+ },
+ {
+  "id": "person:owen-pratt",
+  "name": "Owen Pratt",
+  "sample": true,
+  "documents": [
+   {
+    "id": "person:owen-pratt/d69d01f67fc6",
+    "title": "Harrow Field School, staff page",
+    "text": "Owen Pratt has been head teacher of Harrow Field School since September 2017. He was deputy head teacher of Lowmoor Academy from 2011 to 2017.",
+    "unread": 0,
+    "added": "2026-12-14T00:27:56+00:00"
+   }
+  ],
+  "posts": [
+   {
+    "id": "relation:163c7672eca969b0b35b",
+    "kind": "HELD_POSITION",
+    "value": "deputy head teacher of Lowmoor Academy",
+    "start": "2011",
+    "end": "2017",
+    "low": 20110101,
+    "high": 20171231,
+    "quote": "He was deputy head teacher of Lowmoor Academy from 2011 to 2017.",
+    "dated": true,
+    "document": "person:owen-pratt/d69d01f67fc6"
    },
    {
-    "id": "relation:6a1cd732866b1311fa88",
-    "relation": "HELD_POSITION",
-    "value": "Leader of the Opposition",
-    "start": "2017-03-21",
-    "end": "2019-06-12",
-    "low": 20170321,
-    "high": 20190612,
-    "source": "Mike Nahan Michael Dennis Nahan ( born 2 July 1950 ) is a former Australian politician who was Leader of the Liberal Party of Australias Western Australian branch and Leader of the Opposition from the 2017 state election until his resignation in June 2019 .",
-    "page": "/wiki/Mike_Nahan"
-   },
-   {
-    "id": "relation:7e6a1ace412bdd7612af",
-    "relation": "HELD_POSITION",
-    "value": "Shadow Minister for Planning",
-    "start": "2019-06-13",
+    "id": "relation:441107d5fd187a08f74b",
+    "kind": "HELD_POSITION",
+    "value": "head teacher of Harrow Field School",
+    "start": "2017-09",
     "end": "..",
-    "low": 20190613,
+    "low": 20170901,
     "high": 99991231,
-    "source": "Soon after Harvey was elected his successor , Nahan became Shadow Minister for Planning in Harveys shadow cabinet .",
-    "page": "/wiki/Mike_Nahan"
-   }
-  ],
-  "url": "https://en.wikipedia.org/wiki/Mike_Nahan",
-  "questions": [
-   {
-    "question": "Which position did Mike Nahan hold between Feb 2014 and Mar 2014?",
-    "expected": [
-     "Labor MP",
-     "Trustee of the Parliamentary Superannuation Board",
-     "Chairman of the Economics and Industry Standing Committee in State Parliament"
-    ],
-    "rag": "",
-    "graise": "Minister for Energy, Finance, and Citizenship and Multicultural Interests",
-    "rag_correct": false,
-    "graise_correct": false
-   },
-   {
-    "question": "Which position did Mike Nahan hold in Jul 2015?",
-    "expected": [
-     "Treasurer of Western Australia"
-    ],
-    "rag": "Treasurer of Western Australia",
-    "graise": "Treasurer of Western Australia",
-    "rag_correct": true,
-    "graise_correct": true
-   },
-   {
-    "question": "Which position did Mike Nahan hold in Mar 2019?",
-    "expected": [
-     "Liberal leader",
-     "Leader of the Opposition"
-    ],
-    "rag": "Leader of the Opposition",
-    "graise": "Leader of the Opposition",
-    "rag_correct": true,
-    "graise_correct": true
+    "quote": "Owen Pratt has been head teacher of Harrow Field School since September 2017.",
+    "dated": true,
+    "document": "person:owen-pratt/d69d01f67fc6"
    }
   ]
  },
  {
-  "id": "/wiki/Pete_Wilson",
-  "name": "Pete Wilson",
-  "roles": [
+  "id": "person:pilar-sorensen",
+  "name": "Pilar Sorensen",
+  "sample": true,
+  "documents": [
    {
-    "id": "relation:1c399b0c057cee9e1a3a",
-    "relation": "HELD_POSITION",
-    "value": "Senate",
-    "start": "..",
-    "end": "1991-01-07",
-    "low": 0,
-    "high": 19910107,
-    "source": "On January 7 , 1991 , he resigned from the Senate upon his inauguration as Californias governor , and appointed John Seymour as his successor .",
-    "page": "/wiki/Pete_Wilson"
+    "id": "person:pilar-sorensen/ce4c49f12a2c",
+    "title": "Company website, about our partners",
+    "text": "Pilar Sorensen is a founding partner of Sorensen Advisory, which she set up in 2016. She was Mayor of Eastmere from 2008 to 2015 and a member of the Eastmere City Council from 2003 to 2008.",
+    "unread": 0,
+    "added": "2026-12-14T00:27:56+00:00"
+   }
+  ],
+  "posts": [
+   {
+    "id": "relation:4711d4825653c673d07d",
+    "kind": "MEMBER_OF",
+    "value": "Eastmere City Council",
+    "start": "2003",
+    "end": "2008",
+    "low": 20030101,
+    "high": 20081231,
+    "quote": "She was Mayor of Eastmere from 2008 to 2015 and a member of the Eastmere City Council from 2003 to 2008.",
+    "dated": true,
+    "document": "person:pilar-sorensen/ce4c49f12a2c"
    },
    {
-    "id": "relation:d835fca49dcce9ca502f",
-    "relation": "HELD_POSITION",
-    "value": "California State Assembly",
-    "start": "1966",
-    "end": "1971",
-    "low": 19660101,
-    "high": 19711231,
-    "source": "Wilson won election to the California State Assembly in 1966 and became the Mayor of San Diego in 1971 .",
-    "page": "/wiki/Pete_Wilson"
+    "id": "relation:bd20a0f19875ea065be3",
+    "kind": "HELD_POSITION",
+    "value": "Mayor of Eastmere",
+    "start": "2008",
+    "end": "2015",
+    "low": 20080101,
+    "high": 20151231,
+    "quote": "She was Mayor of Eastmere from 2008 to 2015 and a member of the Eastmere City Council from 2003 to 2008.",
+    "dated": true,
+    "document": "person:pilar-sorensen/ce4c49f12a2c"
+   }
+  ]
+ },
+ {
+  "id": "person:tomas-reyhold",
+  "name": "Tomas Reyhold",
+  "sample": true,
+  "documents": [
+   {
+    "id": "person:tomas-reyhold/ebfdf918a55f",
+    "title": "Carvania Courier, profile",
+    "text": "Tomas Reyhold became Minister of Energy of Carvania on 4 March 2024. He had been chief executive of the state grid company Carvolt from 2017 to 2024.",
+    "unread": 0,
+    "added": "2026-12-14T00:27:56+00:00"
+   }
+  ],
+  "posts": [
+   {
+    "id": "relation:c004d0719f737ff13511",
+    "kind": "EMPLOYED_BY",
+    "value": "Carvolt",
+    "start": "2017",
+    "end": "2024",
+    "low": 20170101,
+    "high": 20241231,
+    "quote": "He had been chief executive of the state grid company Carvolt from 2017 to 2024.",
+    "dated": true,
+    "document": "person:tomas-reyhold/ebfdf918a55f"
    },
    {
-    "id": "relation:bfc9cf8c240fce5d9470",
-    "relation": "HELD_POSITION",
-    "value": "mayor of San Diego",
-    "start": "1971",
-    "end": "1983",
-    "low": 19710101,
-    "high": 19831231,
-    "source": "A member of the Republican Party , he also served as a United States Senator from California between 1983 and 1991 , and as the 29th mayor of San Diego from 1971 to 1983 .",
-    "page": "/wiki/Pete_Wilson"
-   },
-   {
-    "id": "relation:40cdab9e0c2ca7e0bea6",
-    "relation": "HELD_POSITION",
-    "value": "United States Senator from California",
-    "start": "1983",
-    "end": "1991",
-    "low": 19830101,
-    "high": 19911231,
-    "source": "A member of the Republican Party , he also served as a United States Senator from California between 1983 and 1991 , and as the 29th mayor of San Diego from 1971 to 1983 .",
-    "page": "/wiki/Pete_Wilson"
-   },
-   {
-    "id": "relation:ba52cd14fb194fa1a577",
-    "relation": "HELD_POSITION",
-    "value": "Governor",
-    "start": "1985",
-    "end": "1998",
-    "low": 19850101,
-    "high": 19981231,
-    "source": "Pete Wilson Peter Barton Wilson ( born August 23 , 1933 ) is an American attorney and politician who served as the 36th governor of California from 1991 to 1999 .",
-    "page": "/wiki/Pete_Wilson"
-   },
-   {
-    "id": "relation:0bb4205617fa643eff32",
-    "relation": "HELD_POSITION",
-    "value": "governor of California",
-    "start": "1991",
-    "end": "1999",
-    "low": 19910101,
-    "high": 19991231,
-    "source": "Pete Wilson Peter Barton Wilson ( born August 23 , 1933 ) is an American attorney and politician who served as the 36th governor of California from 1991 to 1999 .",
-    "page": "/wiki/Pete_Wilson"
-   },
-   {
-    "id": "relation:784b74d3fc7abc229f27",
-    "relation": "HELD_POSITION",
-    "value": "governor",
-    "start": "1991-01-07",
+    "id": "relation:0fdc9e938151e8672029",
+    "kind": "HELD_POSITION",
+    "value": "Minister of Energy of Carvania",
+    "start": "2024-03-04",
     "end": "..",
-    "low": 19910107,
+    "low": 20240304,
     "high": 99991231,
-    "source": "Pete Wilson Peter Barton Wilson ( born August 23 , 1933 ) is an American attorney and politician who served as the 36th governor of California from 1991 to 1999 .",
-    "page": "/wiki/Pete_Wilson"
-   }
-  ],
-  "url": "https://en.wikipedia.org/wiki/Pete_Wilson",
-  "questions": [
-   {
-    "question": "What was the position of Pete Wilson before Jul 1969?",
-    "expected": [],
-    "rag": "member of the California State Assembly",
-    "graise": "California State Assembly",
-    "rag_correct": false,
-    "graise_correct": false
-   },
-   {
-    "question": "What was the position of Pete Wilson between Oct 1977 and Nov 1978?",
-    "expected": [
-     "mayor of San Diego"
-    ],
-    "rag": "mayor of San Diego",
-    "graise": "mayor of San Diego",
-    "rag_correct": true,
-    "graise_correct": true
-   },
-   {
-    "question": "What was the position of Pete Wilson between Apr 1984 and Jun 1989?",
-    "expected": [
-     "United States Senator"
-    ],
-    "rag": "United States Senator",
-    "graise": "United States Senator from California",
-    "rag_correct": true,
-    "graise_correct": false
-   },
-   {
-    "question": "What was the position of Pete Wilson between Jun 1996 and Jun 1997?",
-    "expected": [
-     "Governor of California"
-    ],
-    "rag": "governor of California",
-    "graise": "governor of California",
-    "rag_correct": true,
-    "graise_correct": true
+    "quote": "Tomas Reyhold became Minister of Energy of Carvania on 4 March 2024.",
+    "dated": true,
+    "document": "person:tomas-reyhold/ebfdf918a55f"
    }
   ]
  },
  {
-  "id": "/wiki/Saiyid_Nurul_Hasan",
-  "name": "Saiyid Nurul Hasan",
-  "roles": [
+  "id": "person:viktor-halden",
+  "name": "Viktor Halden",
+  "sample": true,
+  "documents": [
    {
-    "id": "relation:ac493a85b6306fe9a3f6",
-    "relation": "HELD_POSITION",
-    "value": "Union Minister of State ( with Independent Charges ) of Education , Social Welfare and Culture Government of India",
-    "start": "1971",
-    "end": "1977",
-    "low": 19710101,
-    "high": 19771231,
-    "source": "A member of the Rajya Sabha , he was the Union Minister of State ( with Independent Charges ) of Education , Social Welfare and Culture Government of India ( 1971-1977 ) and the Governor of West Bengal and Odisha ( 1986-1993 ) .",
-    "page": "/wiki/Saiyid_Nurul_Hasan"
+    "id": "person:viktor-halden/336f67e4f14a",
+    "title": "Government of Carvania, list of former officials",
+    "text": "Viktor Halden was State Secretary for Infrastructure from 6 May 2019 to 28 November 2025. He was a member of the Carvanian Parliament from 2014 to 2019.",
+    "unread": 0,
+    "added": "2026-12-14T00:27:56+00:00"
    },
    {
-    "id": "relation:b03b60dd36ef199f57ab",
-    "relation": "HELD_POSITION",
-    "value": "Vice President of the Council of Scientific and Industrial Research ( CSIR ) , New Delhi",
-    "start": "1977",
-    "end": "1980",
-    "low": 19770101,
-    "high": 19801231,
-    "source": "From 1977 to 1980 he was Vice President of the Council of Scientific and Industrial Research ( CSIR ) , New Delhi .",
-    "page": "/wiki/Saiyid_Nurul_Hasan"
-   },
-   {
-    "id": "relation:4fdc1fc60007e12f821d",
-    "relation": "HELD_POSITION",
-    "value": "Ambassador of India to the Soviet Union",
-    "start": "1983",
-    "end": "1986",
-    "low": 19830101,
-    "high": 19861231,
-    "source": "He served as Ambassador of India to the Soviet Union from 1983 to 1986 .",
-    "page": "/wiki/Saiyid_Nurul_Hasan"
-   },
-   {
-    "id": "relation:a932a942550e5df68e09",
-    "relation": "HELD_POSITION",
-    "value": "Governor of West Bengal",
-    "start": "1986",
-    "end": "1989",
-    "low": 19860101,
-    "high": 19891231,
-    "source": "He was the Governor of West Bengal from 1986 to 1989 and then again from 1989 to 1993 .",
-    "page": "/wiki/Saiyid_Nurul_Hasan"
-   },
-   {
-    "id": "relation:111d3e3af3d2786a954e",
-    "relation": "HELD_POSITION",
-    "value": "Governor of Odisha",
-    "start": "1989",
-    "end": "1989",
-    "low": 19890101,
-    "high": 19891231,
-    "source": "He was the Governor of Odisha in 1989 .",
-    "page": "/wiki/Saiyid_Nurul_Hasan"
-   },
-   {
-    "id": "relation:6315a375535dd80fd8f6",
-    "relation": "HELD_POSITION",
-    "value": "Governor of West Bengal",
-    "start": "1989",
-    "end": "1993",
-    "low": 19890101,
-    "high": 19931231,
-    "source": "He was the Governor of West Bengal from 1986 to 1989 and then again from 1989 to 1993 .",
-    "page": "/wiki/Saiyid_Nurul_Hasan"
+    "id": "person:viktor-halden/2acd1b985616",
+    "title": "Carvania Courier, news report",
+    "text": "Viktor Halden has joined the board of the port operator Linmar. Halden, who was State Secretary for Infrastructure from May 2019 to February 2026, said he would not lobby his old ministry. He became a director of Linmar in April 2026.",
+    "unread": 0,
+    "added": "2026-12-14T00:27:56+00:00"
    }
   ],
-  "url": "https://en.wikipedia.org/wiki/Saiyid_Nurul_Hasan",
-  "questions": [
+  "posts": [
    {
-    "question": "What was the position of Saiyid Nurul Hasan in Jan 1988?",
-    "expected": [
-     "Governor of West Bengal"
-    ],
-    "rag": "Governor of West Bengal",
-    "graise": "Governor of West Bengal",
-    "rag_correct": true,
-    "graise_correct": true
+    "id": "relation:83fff5bce48041274115",
+    "kind": "HELD_POSITION",
+    "value": "member of the Carvanian Parliament",
+    "start": "2014",
+    "end": "2019",
+    "low": 20140101,
+    "high": 20191231,
+    "quote": "He was a member of the Carvanian Parliament from 2014 to 2019.",
+    "dated": true,
+    "document": "person:viktor-halden/336f67e4f14a"
    },
    {
-    "question": "What was the position of Saiyid Nurul Hasan between Dec 1988 and Mar 1989?",
-    "expected": [
-     "Governor of Odisha",
-     "Governor of West Bengal"
-    ],
-    "rag": "Governor of West Bengal",
-    "graise": "Governor of West Bengal",
-    "rag_correct": true,
-    "graise_correct": true
+    "id": "relation:187198ca8d514c258e1c",
+    "kind": "HELD_POSITION",
+    "value": "State Secretary for Infrastructure",
+    "start": "2019-05",
+    "end": "2026-02",
+    "low": 20190501,
+    "high": 20260228,
+    "quote": "Halden, who was State Secretary for Infrastructure from May 2019 to February 2026, said he would not lobby his old ministry.",
+    "dated": true,
+    "document": "person:viktor-halden/2acd1b985616"
    },
    {
-    "question": "What was the position of Saiyid Nurul Hasan after Mar 1993?",
-    "expected": [
-     "Governor of West Bengal"
-    ],
-    "rag": "Governor of West Bengal",
-    "graise": "",
-    "rag_correct": true,
-    "graise_correct": false
-   }
-  ]
- },
- {
-  "id": "/wiki/Andreas_Stratos",
-  "name": "Andreas Stratos",
-  "roles": [
-   {
-    "id": "relation:7481d9efce7a426a45f7",
-    "relation": "HELD_POSITION",
-    "value": "MP for Aetolia-Acarnania",
-    "start": "1932",
-    "end": "1961",
-    "low": 19320101,
-    "high": 19611231,
-    "source": "Despite suffering a heart attack which necessitated treatment in Paris , Stratos was again elected in absentia as MP for Aetolia-Acarnania in the February 1956 elections , now with the Greek Rallys successor , the National Radical Union .",
-    "page": "/wiki/Andreas_Stratos"
+    "id": "relation:35fcb9a8f44f2d294d4e",
+    "kind": "HELD_POSITION",
+    "value": "State Secretary for Infrastructure",
+    "start": "2019-05-06",
+    "end": "2025-11-28",
+    "low": 20190506,
+    "high": 20251128,
+    "quote": "Viktor Halden was State Secretary for Infrastructure from 6 May 2019 to 28 November 2025.",
+    "dated": true,
+    "document": "person:viktor-halden/336f67e4f14a"
    },
    {
-    "id": "relation:7faeaf55a7a974f93fee",
-    "relation": "HELD_POSITION",
-    "value": "member of the Hellenic Parliament",
-    "start": "1932",
-    "end": "1961",
-    "low": 19320101,
-    "high": 19611231,
-    "source": "The son of politician and Prime Minister of Greece Nikolaos Stratos , he was elected a member of the Hellenic Parliament continuously from 1932 to 1961 , he served five times in cabinet posts as Minister for Labour ( 1946 , 1954–55 ) , Minister Governor-General of Northern Greece ( 1952–54 ) and Minister of Health and Social Welfare ( 1958–61 , 1961–62 ) .",
-    "page": "/wiki/Andreas_Stratos"
-   },
-   {
-    "id": "relation:be300c2cacbbb4e27ee0",
-    "relation": "HELD_POSITION",
-    "value": "Minister for Labour",
-    "start": "1946",
-    "end": "1946",
-    "low": 19460101,
-    "high": 19461231,
-    "source": "The son of politician and Prime Minister of Greece Nikolaos Stratos , he was elected a member of the Hellenic Parliament continuously from 1932 to 1961 , he served five times in cabinet posts as Minister for Labour ( 1946 , 1954–55 ) , Minister Governor-General of Northern Greece ( 1952–54 ) and Minister of Health and Social Welfare ( 1958–61 , 1961–62 ) .",
-    "page": "/wiki/Andreas_Stratos"
-   },
-   {
-    "id": "relation:783f0c7bed5240fa7404",
-    "relation": "HELD_POSITION",
-    "value": "Minister Governor-General of Northern Greece",
-    "start": "1952",
-    "end": "1954-12-15",
-    "low": 19520101,
-    "high": 19541215,
-    "source": "The son of politician and Prime Minister of Greece Nikolaos Stratos , he was elected a member of the Hellenic Parliament continuously from 1932 to 1961 , he served five times in cabinet posts as Minister for Labour ( 1946 , 1954–55 ) , Minister Governor-General of Northern Greece ( 1952–54 ) and Minister of Health and Social Welfare ( 1958–61 , 1961–62 ) .",
-    "page": "/wiki/Andreas_Stratos"
-   },
-   {
-    "id": "relation:cc2f87eb59469500e868",
-    "relation": "HELD_POSITION",
-    "value": "Minister for Labour",
-    "start": "1954-12-15",
-    "end": "1955-10-06",
-    "low": 19541215,
-    "high": 19551006,
-    "source": "Stratos became Minister General-Governor of Northern Greece in the Papagos cabinet until 15 December 1954 , when he was appointed Minister for Labour a second time , until the resignation of the Papagos cabinet on 6 October 1955 , following the Marshals death .",
-    "page": "/wiki/Andreas_Stratos"
-   },
-   {
-    "id": "relation:0d715e36be225d9ab25a",
-    "relation": "HELD_POSITION",
-    "value": "Minister for Social Welfare",
-    "start": "1958-05-17",
-    "end": "1961-09-20",
-    "low": 19580517,
-    "high": 19610920,
-    "source": "Re-elected in 1958 , he became Minister for Social Welfare throughout Konstantinos Karamanlis third cabinet ( 17 May 1958 – 20 September 1961 ) , and again after the 1961 elections from 4 November 1961 until his resignation on 20 December 1962 .",
-    "page": "/wiki/Andreas_Stratos"
-   },
-   {
-    "id": "relation:8c292d8416a5fa051756",
-    "relation": "HELD_POSITION",
-    "value": "Minister for Social Welfare",
-    "start": "1961-11-04",
-    "end": "1962-12-20",
-    "low": 19611104,
-    "high": 19621220,
-    "source": "Re-elected in 1958 , he became Minister for Social Welfare throughout Konstantinos Karamanlis third cabinet ( 17 May 1958 – 20 September 1961 ) , and again after the 1961 elections from 4 November 1961 until his resignation on 20 December 1962 .",
-    "page": "/wiki/Andreas_Stratos"
-   }
-  ],
-  "url": "https://en.wikipedia.org/wiki/Andreas_Stratos",
-  "questions": [
-   {
-    "question": "Andreas Stratos took which position before Jan 1936?",
-    "expected": [
-     "member of the Hellenic Parliament continuously"
-    ],
-    "rag": "Minister for Labour",
-    "graise": "MP for Aetolia-Acarnania",
-    "rag_correct": false,
-    "graise_correct": false
-   },
-   {
-    "question": "Andreas Stratos took which position in late 1940s?",
-    "expected": [
-     "Minister for Labour"
-    ],
-    "rag": "Minister for Labour",
-    "graise": "MP for Aetolia-Acarnania",
-    "rag_correct": true,
-    "graise_correct": false
-   },
-   {
-    "question": "Andreas Stratos took which position in Nov 1953?",
-    "expected": [
-     "Minister Governor-General of Northern Greece"
-    ],
-    "rag": "",
-    "graise": "Minister Governor-General of Northern Greece",
-    "rag_correct": false,
-    "graise_correct": true
-   },
-   {
-    "question": "Andreas Stratos took which position in Jul 1955?",
-    "expected": [
-     "Minister for Labour"
-    ],
-    "rag": "Minister for Labour",
-    "graise": "Minister for Labour",
-    "rag_correct": true,
-    "graise_correct": true
-   },
-   {
-    "question": "Andreas Stratos took which position in Sep 1957?",
-    "expected": [
-     "member of the Hellenic Parliament continuously"
-    ],
-    "rag": "",
-    "graise": "MP for Aetolia-Acarnania",
-    "rag_correct": false,
-    "graise_correct": false
-   },
-   {
-    "question": "Andreas Stratos took which position in Jul 1959?",
-    "expected": [
-     "Minister of Health and Social Welfare"
-    ],
-    "rag": "",
-    "graise": "Minister for Social Welfare",
-    "rag_correct": false,
-    "graise_correct": false
-   },
-   {
-    "question": "Andreas Stratos took which position in 1961?",
-    "expected": [
-     "member of the Hellenic Parliament continuously"
-    ],
-    "rag": "Minister of Health and Social Welfare",
-    "graise": "MP for Aetolia-Acarnania",
-    "rag_correct": false,
-    "graise_correct": false
-   }
-  ]
- },
- {
-  "id": "/wiki/Charles_B._Hoeven",
-  "name": "Charles B. Hoeven",
-  "roles": [
-   {
-    "id": "relation:094c1c603e244787f502",
-    "relation": "HELD_POSITION",
-    "value": "County Attorney of Sioux County, Iowa",
-    "start": "1925",
-    "end": "1937",
-    "low": 19250101,
-    "high": 19371231,
-    "source": "He was elected as County Attorney of Sioux County , Iowa in 1924 , and served in that position from 1925 to 1937 .",
-    "page": "/wiki/Charles_B._Hoeven"
-   },
-   {
-    "id": "relation:0e6c7ff3422802b68f45",
-    "relation": "HELD_POSITION",
-    "value": "Iowa Senate",
-    "start": "1937",
-    "end": "1941",
-    "low": 19370101,
-    "high": 19411231,
-    "source": "Then , he was elected to the Iowa Senate , where he served from 1937 to 1941 , the last two years as president pro tempore .",
-    "page": "/wiki/Charles_B._Hoeven"
-   },
-   {
-    "id": "relation:f7fd3960ba0013924720",
-    "relation": "HELD_POSITION",
-    "value": "chairman of the 1940 state convention",
-    "start": "1940",
-    "end": "1940",
-    "low": 19400101,
-    "high": 19401231,
-    "source": "In the Republican Party , Hoeven was a delegate to each Iowa State Republican Convention from 1925 to 1970 , serving as chairman of the 1940 state convention .",
-    "page": "/wiki/Charles_B._Hoeven"
-   },
-   {
-    "id": "relation:596b43388e02134d29a9",
-    "relation": "HELD_POSITION",
-    "value": "temporary and permanent chairman of Iowa Republican State Judicial Convention",
-    "start": "1942",
-    "end": "1942",
-    "low": 19420101,
-    "high": 19421231,
-    "source": "In 1942 , he also served as temporary and permanent chairman of Iowa Republican State Judicial Convention .",
-    "page": "/wiki/Charles_B._Hoeven"
-   },
-   {
-    "id": "relation:6e0711299de6d6a350cd",
-    "relation": "HELD_POSITION",
-    "value": "U.S. House of Representatives",
-    "start": "1943-01-03",
-    "end": "1965-01-03",
-    "low": 19430103,
-    "high": 19650103,
-    "source": "",
-    "page": "/wiki/Charles_B._Hoeven"
-   }
-  ],
-  "url": "https://en.wikipedia.org/wiki/Charles_B._Hoeven",
-  "questions": [
-   {
-    "question": "Charles B. Hoeven took which position in late 1920s?",
-    "expected": [
-     "County Attorney of Sioux County"
-    ],
-    "rag": "County Attorney of Sioux County, Iowa",
-    "graise": "County Attorney of Sioux County, Iowa",
-    "rag_correct": false,
-    "graise_correct": false
-   },
-   {
-    "question": "Charles B. Hoeven took which position between Oct 1938 and Jan 1940?",
-    "expected": [
-     "Iowa Senate"
-    ],
-    "rag": "president pro tempore",
-    "graise": "Iowa Senate",
-    "rag_correct": false,
-    "graise_correct": true
-   },
-   {
-    "question": "Charles B. Hoeven took which position in Nov 1941?",
-    "expected": [
-     "U.S . Army Air Corps in England"
-    ],
-    "rag": "",
-    "graise": "Iowa Senate",
-    "rag_correct": false,
-    "graise_correct": false
-   },
-   {
-    "question": "Charles B. Hoeven took which position in Dec 1956?",
-    "expected": [
-     "Congress"
-    ],
-    "rag": "",
-    "graise": "U.S. House of Representatives",
-    "rag_correct": false,
-    "graise_correct": false
-   },
-   {
-    "question": "Charles B. Hoeven took which position after May 1965?",
-    "expected": [
-     "delegate"
-    ],
-    "rag": "",
-    "graise": "",
-    "rag_correct": false,
-    "graise_correct": false
-   }
-  ]
- },
- {
-  "id": "/wiki/Jos_Serrarens",
-  "name": "Jos Serrarens",
-  "roles": [
-   {
-    "id": "relation:65aff68c74dbab46cf81",
-    "relation": "HELD_POSITION",
-    "value": "teacher in Dordrecht",
-    "start": "1907",
-    "end": "1914",
-    "low": 19070101,
-    "high": 19141231,
-    "source": "In 1907 he became a teacher in Dordrecht , where he worked in that position until 1914 .",
-    "page": "/wiki/Jos_Serrarens"
-   },
-   {
-    "id": "relation:5ab29b6f8477547d4d10",
-    "relation": "HELD_POSITION",
-    "value": "Secretary General of the International Federation of Christian Trade Unions",
-    "start": "1920",
-    "end": "1953",
-    "low": 19200101,
-    "high": 19531231,
-    "source": "From 1920 to 1953 Serrarens was the Secretary General of the International Federation of Christian Trade Unions .",
-    "page": "/wiki/Jos_Serrarens"
-   },
-   {
-    "id": "relation:2586a514574545c39401",
-    "relation": "HELD_POSITION",
-    "value": "member of the Dutch Senate",
-    "start": "1929",
-    "end": "1937",
-    "low": 19290101,
-    "high": 19371231,
-    "source": "Between 1929 and 1937 Serrarens was member of the Dutch Senate .",
-    "page": "/wiki/Jos_Serrarens"
-   },
-   {
-    "id": "relation:34d4538f0bf94e10b335",
-    "relation": "HELD_POSITION",
-    "value": "member of the Dutch House of Representatives",
-    "start": "1937",
-    "end": "1952",
-    "low": 19370101,
-    "high": 19521231,
-    "source": "In 1937 he left the Senate to become member of the Dutch House of Representatives .",
-    "page": "/wiki/Jos_Serrarens"
-   }
-  ],
-  "url": "https://en.wikipedia.org/wiki/Jos_Serrarens",
-  "questions": [
-   {
-    "question": "Jos Serrarens took which position in early 1930s?",
-    "expected": [
-     "Senate of the Netherlands"
-    ],
-    "rag": "Secretary General of the International Federation of Christian Trade Unions",
-    "graise": "member of the Dutch Senate",
-    "rag_correct": false,
-    "graise_correct": false
-   },
-   {
-    "question": "Jos Serrarens took which position in Mar 1945?",
-    "expected": [
-     "House of Representatives"
-    ],
-    "rag": "",
-    "graise": "member of the Dutch House of Representatives",
-    "rag_correct": false,
-    "graise_correct": false
-   },
-   {
-    "question": "Jos Serrarens took which position between Jan 1952 and Jun 1952?",
-    "expected": [
-     "House of Representatives"
-    ],
-    "rag": "",
-    "graise": "Secretary General of the International Federation of Christian Trade Unions",
-    "rag_correct": false,
-    "graise_correct": false
-   }
-  ]
- },
- {
-  "id": "/wiki/Paul_Révoil",
-  "name": "Paul Révoil",
-  "roles": [
-   {
-    "id": "relation:4673dacf531ff16cabd7",
-    "relation": "HELD_POSITION",
-    "value": "Chief of Staff of Jules Develle",
-    "start": "1890",
-    "end": "1893",
-    "low": 18900101,
-    "high": 18931231,
-    "source": "Paul Révoil was Chief of Staff of Jules Develle at the Ministry of Agriculture from 1890 to 1893 before following Deville to the Ministry of Foreign Affairs , again as Chief of Staff .",
-    "page": "/wiki/Paul_Révoil"
-   },
-   {
-    "id": "relation:1240819c07ae5e63e9c9",
-    "relation": "HELD_POSITION",
-    "value": "Chief of Staff",
-    "start": "1893",
+    "id": "relation:0cc2654e80010484e125",
+    "kind": "HELD_POSITION",
+    "value": "director of Linmar",
+    "start": "2026-04",
     "end": "..",
-    "low": 18930101,
+    "low": 20260401,
     "high": 99991231,
-    "source": "Paul Révoil was Chief of Staff of Jules Develle at the Ministry of Agriculture from 1890 to 1893 before following Deville to the Ministry of Foreign Affairs , again as Chief of Staff .",
-    "page": "/wiki/Paul_Révoil"
-   },
-   {
-    "id": "relation:c1bca5232102550307f1",
-    "relation": "HELD_POSITION",
-    "value": "Deputy Director of Commercial Affairs",
-    "start": "1893-10-30",
-    "end": "1895-01-12",
-    "low": 18931030,
-    "high": 18950112,
-    "source": "On 30 October 1893 he was appointed Deputy Director of Commercial Affairs at the Consulates department .",
-    "page": "/wiki/Paul_Révoil"
-   },
-   {
-    "id": "relation:9a78b50bc81b32de510f",
-    "relation": "HELD_POSITION",
-    "value": "Directeur du cabinet",
-    "start": "1895-01-12",
-    "end": "1895-10-31",
-    "low": 18950112,
-    "high": 18951031,
-    "source": "He was promoted to Directeur du cabinet on 12 January 1895 .",
-    "page": "/wiki/Paul_Révoil"
-   },
-   {
-    "id": "relation:4d9ad237ba4882175b8d",
-    "relation": "HELD_POSITION",
-    "value": "Minister Plenipotentiary to Rio de Janeiro",
-    "start": "1895-10-31",
-    "end": "1896-01-10",
-    "low": 18951031,
-    "high": 18960110,
-    "source": "On 31 October 1895 Revoil was named Minister Plenipotentiary to Rio de Janeiro .",
-    "page": "/wiki/Paul_Révoil"
-   },
-   {
-    "id": "relation:b0297b3e79117e8bb970",
-    "relation": "HELD_POSITION",
-    "value": "represented France in Morocco",
-    "start": "1896",
-    "end": "1901",
-    "low": 18960101,
-    "high": 19011231,
-    "source": "Paul Révoil Amédée Marie Joseph Paul Révoil ( 3 May 1856 – 28 April 1914 ) was a French diplomat and administrator who represented France in Morocco ( 1896–1901 ) , was Governor General of Algeria ( 1901–1903 ) and was French ambassador to Switzerland ( 1906 ) and Spain ( 1907–09 ) .",
-    "page": "/wiki/Paul_Révoil"
-   },
-   {
-    "id": "relation:21c34eeb9089322f0fd5",
-    "relation": "HELD_POSITION",
-    "value": "deputy to the Resident General",
-    "start": "1896-01-10",
-    "end": "..",
-    "low": 18960110,
-    "high": 99991231,
-    "source": "On 10 January 1896 Révoil became deputy to the Resident General in Tunis .",
-    "page": "/wiki/Paul_Révoil"
-   },
-   {
-    "id": "relation:066ba471db7e8713a5cd",
-    "relation": "HELD_POSITION",
-    "value": "Envoy Extraordinary and Minister Plenipotentiary",
-    "start": "1900",
-    "end": "1901-06",
-    "low": 19000101,
-    "high": 19010630,
-    "source": "He was appointed Envoy Extraordinary and Minister Plenipotentiary in Tangier , Morocco .",
-    "page": "/wiki/Paul_Révoil"
-   },
-   {
-    "id": "relation:7a74664613acdb4e5fd5",
-    "relation": "HELD_POSITION",
-    "value": "head of the Tangier legation",
-    "start": "1900",
-    "end": "1901-06",
-    "low": 19000101,
-    "high": 19010630,
-    "source": "In 1900 Théophile Delcassé , Minister of Foreign Affairs , named Revoil , one of Étiennes closest friends , as head of the Tangier legation .",
-    "page": "/wiki/Paul_Révoil"
-   },
-   {
-    "id": "relation:11d60c6aca30be4aa353",
-    "relation": "HELD_POSITION",
-    "value": "Governor General of Algeria",
-    "start": "1901",
-    "end": "1903",
-    "low": 19010101,
-    "high": 19031231,
-    "source": "Paul Révoil Amédée Marie Joseph Paul Révoil ( 3 May 1856 – 28 April 1914 ) was a French diplomat and administrator who represented France in Morocco ( 1896–1901 ) , was Governor General of Algeria ( 1901–1903 ) and was French ambassador to Switzerland ( 1906 ) and Spain ( 1907–09 ) .",
-    "page": "/wiki/Paul_Révoil"
-   },
-   {
-    "id": "relation:7635030f21b3a9d3bbc2",
-    "relation": "HELD_POSITION",
-    "value": "French ambassador to Switzerland",
-    "start": "1906",
-    "end": "1907",
-    "low": 19060101,
-    "high": 19071231,
-    "source": "Paul Révoil Amédée Marie Joseph Paul Révoil ( 3 May 1856 – 28 April 1914 ) was a French diplomat and administrator who represented France in Morocco ( 1896–1901 ) , was Governor General of Algeria ( 1901–1903 ) and was French ambassador to Switzerland ( 1906 ) and Spain ( 1907–09 ) .",
-    "page": "/wiki/Paul_Révoil"
-   },
-   {
-    "id": "relation:0caf549b7fa75dba3034",
-    "relation": "HELD_POSITION",
-    "value": "led French delegation at Algeciras Conference",
-    "start": "1906-01-16",
-    "end": "1906-04-07",
-    "low": 19060116,
-    "high": 19060407,
-    "source": "",
-    "page": "/wiki/Paul_Révoil"
-   },
-   {
-    "id": "relation:74c26bdbce4a4772accd",
-    "relation": "HELD_POSITION",
-    "value": "ambassador to Bern, Switzerland",
-    "start": "1906-11-28",
-    "end": "1907-01-28",
-    "low": 19061128,
-    "high": 19070128,
-    "source": "He was appointed ambassador to Bern , Switzerland , on 28 November 1906 .",
-    "page": "/wiki/Paul_Révoil"
-   },
-   {
-    "id": "relation:0f984610c90241ab6a69",
-    "relation": "HELD_POSITION",
-    "value": "French ambassador to Spain",
-    "start": "1907",
-    "end": "1909",
-    "low": 19070101,
-    "high": 19091231,
-    "source": "",
-    "page": "/wiki/Paul_Révoil"
-   },
-   {
-    "id": "relation:584b937a320674128133",
-    "relation": "HELD_POSITION",
-    "value": "ambassador to Madrid, Spain",
-    "start": "1907-01-28",
-    "end": "1909",
-    "low": 19070128,
-    "high": 19091231,
-    "source": "He was appointed ambassador to Madrid , Spain , on 28 January 1907 .",
-    "page": "/wiki/Paul_Révoil"
-   },
-   {
-    "id": "relation:8bb0800981ebe5bbb3ca",
-    "relation": "HELD_POSITION",
-    "value": "director of the Ottoman Bank",
-    "start": "1910-07-29",
-    "end": "..",
-    "low": 19100729,
-    "high": 99991231,
-    "source": "He spent the last years of his life as director of the Ottoman Bank in Paris .",
-    "page": "/wiki/Paul_Révoil"
-   }
-  ],
-  "url": "https://en.wikipedia.org/wiki/Paul_Révoil",
-  "questions": [
-   {
-    "question": "Paul Révoil took which position in Mar 1901?",
-    "expected": [],
-    "rag": "Governor General of Algeria",
-    "graise": "Governor General of Algeria",
-    "rag_correct": false,
-    "graise_correct": false
-   },
-   {
-    "question": "Paul Révoil took which position between Aug 1906 and Nov 1906?",
-    "expected": [
-     "Switzerland"
-    ],
-    "rag": "",
-    "graise": "French ambassador to Switzerland",
-    "rag_correct": false,
-    "graise_correct": false
-   },
-   {
-    "question": "Paul Révoil took which position after Jul 1908?",
-    "expected": [
-     "ambassador to Madrid , Spain"
-    ],
-    "rag": "",
-    "graise": "director of the Ottoman Bank",
-    "rag_correct": false,
-    "graise_correct": false
+    "quote": "He became a director of Linmar in April 2026.",
+    "dated": true,
+    "document": "person:viktor-halden/2acd1b985616"
    }
   ]
  }
