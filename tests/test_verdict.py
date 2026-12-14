@@ -1,7 +1,6 @@
 import pytest
 
-from graise.dates import interval
-from graise.graph import Fact
+from graise.dates import Fact, interval
 from graise.verdict import status, verdict
 
 

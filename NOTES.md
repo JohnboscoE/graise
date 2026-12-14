@@ -228,3 +228,12 @@ them. The engine stays as tested: its prompts, settings and code paths for the b
 - `a.id IN $who` made HydraDB scan the whole graph, so the list is now a node with a link to each customer.
 - SelfGraph 0.3.0 has no call that deletes a source, only one that marks it as replaced. The desk deletes the text, evidence and
   source nodes itself; `tests/test_hydradb.py` checks on a real node that none are left.
+
+### After two reviews of the desk, same day
+
+- The list showed "Left .." when one document gave no end and another did. It now shows the post with dates of its own.
+- A decision in the list names the day it was made for: the standing beside it moves with the day line, the decision does not.
+- A first start that was cut short blocked every later one. Seeding can now be repeated.
+- The list read every past decision of each customer to show the newest. It now reads one.
+- Not done: `make eval-quick`, which the plan in GRAISE.md names. `make eval` already runs without a key.
+- Kept: four of the seven samples are "unclear". Showing that a document does not settle the date is what the desk is for.

@@ -136,16 +136,34 @@ def test_the_samples_come_once_and_lost_facts_are_put_back(desk):
     assert len(desk.records.customers()) == 6
 
 
-def test_a_first_start_that_was_cut_short_is_finished_by_the_next(desk, monkeypatch):
-    def stop():
-        raise KeyboardInterrupt
+@pytest.mark.parametrize("stop_at", [0, 3, 7])  # before the first document, between customers, at the last one
+def test_a_first_start_that_was_cut_short_is_finished_by_the_next(desk, monkeypatch, stop_at):
+    keep, done = desk._list_document, []
+
+    def cut_short(*args):
+        if len(done) == stop_at:
+            raise KeyboardInterrupt
+        done.append(args)
+        keep(*args)
 
     with monkeypatch.context() as cut:
-        cut.setattr(desk.records, "set_seeded", stop)
+        cut.setattr(desk, "_list_document", cut_short)
         with pytest.raises(KeyboardInterrupt):
             run(desk.open())
+    assert 0 < len(desk.records.customers()) <= 7 and not desk.records.seeded()
     run(desk.open())
     assert len(run(desk.overview("2026-12-14"))["customers"]) == 7
+    assert len(desk.records.rows("SELECT id FROM documents")) == 8
+
+
+def test_the_list_shows_the_newest_decision_and_the_customer_all_of_them(desk):
+    page = add(desk)
+    for post in page["to_mark"]:
+        run(desk.mark(ID, post, True))
+    for outcome in ("keep", "clear"):
+        run(desk.decide(ID, DAY, outcome, "Reason", "A. Analyst"))
+    assert run(desk.overview(DAY))["customers"][0]["decision"]["outcome"] == "clear"
+    assert [d["outcome"] for d in run(desk.customer(ID, DAY))["decisions"]] == ["clear", "keep"]
 
 
 def test_an_employer_that_a_post_already_names_is_not_shown_twice():

@@ -54,6 +54,7 @@ CREATE TABLE IF NOT EXISTS marks (post TEXT PRIMARY KEY, customer TEXT NOT NULL 
   counts INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS decisions (id INTEGER PRIMARY KEY, customer TEXT NOT NULL REFERENCES customers ON DELETE CASCADE,
   made TEXT NOT NULL, outcome TEXT NOT NULL, note TEXT NOT NULL, analyst TEXT NOT NULL, page TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS decisions_of ON decisions (customer);
 """
 
 
@@ -135,9 +136,9 @@ class Records:
     def marks(self, customer: str) -> dict[str, bool]:
         return {r["post"]: bool(r["counts"]) for r in self.rows("SELECT * FROM marks WHERE customer = ?", customer)}
 
-    def decisions(self, customer: str) -> list[dict]:
-        """Newest first."""
-        found = self.rows("SELECT * FROM decisions WHERE customer = ? ORDER BY id DESC", customer)
+    def decisions(self, customer: str, most: int = -1) -> list[dict]:
+        """Newest first. Each holds a whole page, so the list asks for one; -1 is all of them."""
+        found = self.rows("SELECT * FROM decisions WHERE customer = ? ORDER BY id DESC LIMIT ?", customer, most)
         return [r | {"page": json.loads(r["page"])} for r in found]
 
 
@@ -237,7 +238,7 @@ class Desk:
         ms = round((time.perf_counter() - start) * 1000)
         rows = customer_list([customer_page(self._about(c, f), self.records.marks(c), date) for c, f in posts.items()])
         for row in rows:
-            made = self.records.decisions(row["id"])
+            made = self.records.decisions(row["id"], most=1)
             row["decision"] = self._summary(made[0], row["fingerprint"]) if made else None
         return {"customers": rows, "ms": ms, "saved": False, "date": date}
 
